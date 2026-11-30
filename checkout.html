@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Get Full Access — PlutoScan</title>
-    <meta name="description" content="Everything included in PlutoScan Full Access: 18 video lessons, the live Research Scanner and lifetime updates for a one-time $16.99, with a 14-day refund." />
+    <meta name="description" content="Everything included in PlutoScan Full Access: the live Research Scanner, 18 video lessons and lifetime updates for a one-time $16.99, with a 14-day refund." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://plutoscan.com/checkout.html" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#0b0b16" />
+    <meta name="theme-color" content="#f7f6fb" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
@@ -252,6 +252,38 @@
         .eyebrow { color: #ffd98a; background: rgba(255, 197, 61, .1); border-color: rgba(255, 197, 61, .3); }
         .step.on b { background: var(--cta); color: #1d0b00; box-shadow: 0 0 0 4px rgba(255, 166, 77, .2); }
         .offer { background: linear-gradient(150deg, rgba(255, 209, 102, .5), rgba(255, 79, 216, .35) 35%, rgba(124, 92, 255, .45) 70%, rgba(34, 211, 238, .45)); box-shadow: 0 40px 100px -30px rgba(255, 79, 216, .35); }
+        /* ===== CALM LIGHT LOOK (matches the main page): light background, one purple accent ===== */
+        :root {
+            --purple: #5b2fd6; --purple-light: #5b2fd6; --blue-light: #5b2fd6; --green: #0f9f6e; --gold: #5b2fd6;
+            --bg: #f7f6fb; --bg-2: #f7f6fb; --panel: #ffffff;
+            --surface: #ffffff; --surface-2: #f3f1fa;
+            --border: #e7e5f2; --border-strong: #d8d5ea;
+            --text: #16152e; --text-2: #4b4a68; --text-3: #7a7896;
+            --grad: #5b2fd6; --cta: #5b2fd6; --hot: none;
+        }
+        body { background: var(--bg); color: var(--text); }
+        .text-gradient { background: none; -webkit-text-fill-color: currentColor; color: var(--purple); animation: none; }
+        .hero h1 { font-weight: 850; letter-spacing: -0.035em; }
+        .brand-mark { background-image: url(icons/logo-dark.svg) !important; filter: none !important; }
+        .nav { background: rgba(247, 246, 251, .9); border-bottom-color: var(--border); }
+        .secure-badge { color: var(--green); background: #e8f7f1; border-color: #bfe8d8; }
+        .btn-primary { background: var(--purple); color: #fff; border-radius: 12px; box-shadow: 0 10px 24px -12px rgba(91, 47, 214, .7); }
+        .btn-primary::after { display: none; }
+        .btn-primary:hover { background: #4a22bd; color: #fff; box-shadow: 0 10px 24px -12px rgba(91, 47, 214, .7); }
+        .kicker, .eyebrow { color: var(--purple); background: #efeafd; border-color: #ddd3fb; }
+        .step.on b { background: var(--purple); color: #fff; box-shadow: 0 0 0 4px rgba(91, 47, 214, .15); }
+        .offer { background: var(--border-strong); box-shadow: 0 30px 60px -40px rgba(22, 21, 46, .35); }
+        .offer-inner { background: #fff !important; }
+        .incl { color: var(--green) !important; }
+        .lines li:first-child span:first-child { color: var(--text); font-weight: 700; }
+        .mini-guarantee { background: #f0faf6 !important; border-color: #bfe8d8 !important; }
+        .google-btn { border: 1px solid var(--border-strong); }
+        .field input { background: #fff; color: var(--text); }
+        .sticky-buy { background: rgba(255, 255, 255, .96) !important; border-top: 1px solid var(--border) !important; }
+        .modal-card, .auth-card { background: #fff; }
+        #pageLoader { background: var(--bg) !important; }
+        .loader-ring { border-color: var(--border); border-top-color: var(--purple); }
+        .reveal { opacity: 1; transform: none; } /* content visible straight away, like the main page */
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -288,8 +320,8 @@
         <!-- 1. Recap -->
         <section class="hero">
             <span class="eyebrow"><i class="fas fa-shield-halved"></i> PlutoScan Full Access</span>
-            <h1>You're one step from learning crypto <span class="text-gradient">the right way.</span></h1>
-            <p class="lead">All 18 lessons, the quizzes and the research tools. One payment, yours for life.</p>
+            <h1>Check Any Coin <span class="text-gradient">Before You Buy.</span></h1>
+            <p class="lead">The PlutoScan Research Scanner plus 18 short lessons. One payment, yours for life.</p>
         </section>
 
         <!-- 2. The order: what's included, then the price + checkout -->
@@ -300,10 +332,10 @@
                         <div class="order-label">Your order</div>
                         <h2>PlutoScan Full Access</h2>
                         <ul class="lines">
+                            <li><span><i class="fas fa-satellite-dish"></i>PlutoScan Research Scanner</span><span class="incl">Included</span></li>
+                            <li><span><i class="fas fa-star"></i>Data widget + watchlist</span><span class="incl">Included</span></li>
                             <li><span><i class="fas fa-film"></i>18 video lessons + written guides</span><span class="incl">Included</span></li>
                             <li><span><i class="fas fa-brain"></i>Knowledge checks with explanations</span><span class="incl">Included</span></li>
-                            <li><span><i class="fas fa-satellite-dish"></i>Live Research Scanner</span><span class="incl">Included</span></li>
-                            <li><span><i class="fas fa-star"></i>Data widget + watchlist</span><span class="incl">Included</span></li>
                             <li><span><i class="fas fa-book"></i>120+ term glossary</span><span class="incl">Included</span></li>
                             <li><span><i class="fas fa-infinity"></i>All future updates</span><span class="incl">Included</span></li>
                         </ul>
@@ -317,7 +349,6 @@
                         </div>
                         <div class="price-reveal pr2">
                             <p class="once"><strong>One-time payment.</strong> No subscription, no upsells, no recurring charges.</p>
-                            <div class="per-lesson"><b>About $0.94</b><div>per lesson, with the Scanner and research tools included.<small>$16.99 ÷ 18 lessons = $0.94</small></div></div>
                         </div>
 
                         <div class="price-reveal pr3">
