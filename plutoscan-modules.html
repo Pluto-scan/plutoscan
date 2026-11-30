@@ -548,7 +548,7 @@
                 <div class="sc-icon"><i class="fas fa-satellite-dish"></i></div>
                 <div>
                     <h2>PlutoScan Research Scanner</h2>
-                    <p id="scannerCardText">Complete all 18 lessons to unlock the 12-point Scanner.</p>
+                    <p id="scannerCardText">Unlocked. Score any coin against the 12-point framework using live data.</p>
                 </div>
                 <button type="button" class="btn btn-ghost" id="scannerCardBtn"><i class="fas fa-lock"></i> Locked</button>
             </section>
@@ -710,7 +710,7 @@
             <div id="reviewForm">
                 <div class="burst">🪐</div>
                 <h2 id="reviewTitle">You finished the course!</h2>
-                <p class="sub">All 18 lessons complete, and the Research Scanner is now unlocked. How was your experience?</p>
+                <p class="sub">All 18 lessons complete. How was your experience?</p>
                 <div class="stars-rate" id="rateStars" role="radiogroup" aria-label="Rating">
                     <button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 star">★</button><button type="button" role="radio" aria-checked="false" data-v="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 stars">★</button>
                 </div>
@@ -1003,7 +1003,7 @@
             const completedCount = () => MODULES.filter((m) => isComplete(m.id)).length;
             const allComplete = () => MODULES.length > 0 && completedCount() === MODULES.length;
             const lastId = () => MODULES[MODULES.length - 1].id;
-            const scannerUnlocked = () => isComplete(lastId());
+            const scannerUnlocked = () => true; // Scanner is open from day one for every member (was: after the last lesson)
             function nextModule() { return MODULES.find((m) => !isComplete(m.id) && isUnlocked(m.id)) || null; }
             function partsOf(id) { return MODULE_PARTS[id] || []; }
             function quizzesPassed() {
@@ -1400,7 +1400,7 @@
                 const finished = allComplete();
                 $('doneTitle').textContent = finished ? 'Final lesson complete!' : `Lesson ${id} complete!`;
                 $('doneSub').textContent = finished
-                    ? 'You\'ve completed the entire PlutoScan course. The Research Scanner is now unlocked.'
+                    ? 'You\'ve completed the entire PlutoScan course.'
                     : `${completedCount()} of ${MODULES.length} lessons done. Nice work, Navigator.`;
                 const nextBox = $('doneNext');
                 const nextBtn = $('doneNextBtn');
