@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Get Full Access — PlutoScan</title>
-    <meta name="description" content="Everything included in PlutoScan Full Access: the live Research Scanner, 18 video lessons and lifetime updates for a one-time $6.99, with a 14-day refund." />
+    <meta name="description" content="Everything included in PlutoScan Full Access: the live Research Scanner, 18 video lessons and lifetime updates for a one-time $6.99." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://plutoscan.com/checkout.html" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#f7f6fb" />
+    <meta name="theme-color" content="#0b0a1e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
@@ -284,6 +284,51 @@
         #pageLoader { background: var(--bg) !important; }
         .loader-ring { border-color: var(--border); border-top-color: var(--purple); }
         .reveal { opacity: 1; transform: none; } /* content visible straight away, like the main page */
+        /* ===== BEGINNER-COURSE DARK LOOK (matches index.html, Dec 2026): deep space, gold buttons ===== */
+        :root {
+            --purple: #6C3CE1; --purple-light: #b9a6ff; --blue-light: #b9a6ff; --green: #34d399; --gold: #ffc857;
+            --bg: #0b0a1e; --bg-2: #0b0a1e; --panel: #141235;
+            --surface: rgba(255, 255, 255, .05); --surface-2: rgba(255, 255, 255, .08);
+            --border: rgba(255, 255, 255, .1); --border-strong: rgba(255, 255, 255, .16);
+            --text: #f4f3ff; --text-2: #c9c6e8; --text-3: #9a97c2;
+            --grad: linear-gradient(90deg, #6C3CE1, #1E90FF);
+            --gold-btn: linear-gradient(180deg, #ffd76a 0%, #ffbf3c 55%, #f5a623 100%);
+        }
+        body { background: radial-gradient(800px 500px at 85% 0%, rgba(108, 60, 225, .38), transparent 70%), radial-gradient(600px 420px at 5% 30%, rgba(30, 144, 255, .16), transparent 70%), var(--bg); color: var(--text); }
+        a { color: var(--purple-light); }
+        .text-gradient { color: var(--gold); -webkit-text-fill-color: currentColor; background: none; }
+        .hero h1 { font-weight: 850; letter-spacing: -0.035em; }
+        .brand-mark { background-image: url(icons/logo.svg) !important; }
+        .nav { background: rgba(11, 10, 30, .86); border-bottom-color: var(--border); }
+        .secure-badge { color: var(--green); background: rgba(52, 211, 153, .1); border-color: rgba(52, 211, 153, .3); }
+        .btn-primary { background: var(--gold-btn); color: #1a1200; font-weight: 800; letter-spacing: .01em; border-radius: 14px; text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(160, 90, 0, .25), 0 0 0 1px rgba(255, 200, 80, .5), 0 16px 36px -12px rgba(255, 180, 50, .75); }
+        .btn-primary:hover { background: linear-gradient(180deg, #ffdf85 0%, #ffc54d 55%, #f7ae33 100%); color: #1a1200; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 0 0 1px rgba(255, 200, 80, .6), 0 18px 40px -12px rgba(255, 180, 50, .85); }
+        #continueBtn { padding: 17px 24px; font-size: 1.1rem; }
+        .btn-ghost:hover { background: var(--surface-2); }
+        .kicker, .eyebrow { color: var(--gold); background: rgba(255, 200, 87, .1); border-color: rgba(255, 200, 87, .32); }
+        .step.on b { background: var(--gold-btn); color: #1a1200; box-shadow: 0 0 0 4px rgba(255, 200, 87, .18); }
+        .step.done b { background: rgba(52, 211, 153, .15); color: var(--green); }
+        .offer { background: linear-gradient(150deg, rgba(255, 200, 87, .6), rgba(255, 255, 255, .08) 45%, rgba(108, 60, 225, .55)); box-shadow: 0 40px 90px -40px rgba(255, 180, 50, .35); }
+        .offer-inner { background: radial-gradient(500px 320px at 100% 0%, rgba(255, 200, 87, .12), transparent 70%), var(--panel) !important; }
+        .lines li span:first-child i { color: var(--gold); }
+        .lines li:first-child span:first-child { color: var(--text); font-weight: 700; }
+        .incl { color: var(--green) !important; }
+        .price { font-size: 3.4rem; font-weight: 900; letter-spacing: -0.04em; color: #fff; }
+        .price small { color: var(--text-3); }
+        .reveal-label { color: var(--gold); }
+        .mini-guarantee { background: rgba(52, 211, 153, .07) !important; border-color: rgba(52, 211, 153, .3) !important; }
+        .google-btn { border: 1px solid transparent; }
+        .field input { background: rgba(255, 255, 255, .06); color: var(--text); }
+        .signed-in { background: var(--surface-2); }
+        .timeline li::before { background: var(--gold-btn); color: #1a1200; box-shadow: 0 8px 22px -8px rgba(255, 180, 50, .7); }
+        .faq details[open] { border-color: rgba(255, 200, 87, .4); background: rgba(255, 200, 87, .05); }
+        .faq summary::after { color: var(--gold); }
+        .sticky-buy { background: rgba(14, 12, 38, .96) !important; border-top: 1px solid var(--border-strong) !important; }
+        .sticky-buy .p { color: var(--gold); }
+        #pageLoader { background: var(--bg) !important; }
+        .loader-ring { border-color: rgba(255, 255, 255, .1); border-top-color: var(--gold); }
+        .lead.subtitle { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 700; color: var(--text); letter-spacing: -0.015em; line-height: 1.35; max-width: 680px; }
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -314,14 +359,14 @@
             <span class="step-line"></span>
             <span class="step" id="stepPay"><b>3</b><span>Payment</span></span>
             <span class="step-line"></span>
-            <span class="step"><b>4</b><span>Start learning</span></span>
+            <span class="step"><b>4</b><span>Start Learning</span></span>
         </div>
 
         <!-- 1. Recap -->
         <section class="hero">
             <span class="eyebrow"><i class="fas fa-shield-halved"></i> PlutoScan Full Access</span>
-            <h1>Check Any Coin <span class="text-gradient">Before You Buy.</span></h1>
-            <p class="lead">The PlutoScan Research Scanner plus 18 short lessons. One payment, yours for life.</p>
+            <h1>Your Complete Crypto Course, <span class="text-gradient">All in One Place.</span></h1>
+            <p class="lead subtitle">18 Lessons, Including the PlutoScan Research Scanner. One Payment, Yours for Life.</p>
         </section>
 
         <!-- 2. The order: what's included, then the price + checkout -->
@@ -329,15 +374,15 @@
             <div class="offer" id="offerCard">
                 <div class="offer-inner">
                     <div class="offer-left">
-                        <div class="order-label">Your order</div>
+                        <div class="order-label">Your Order</div>
                         <h2>PlutoScan Full Access</h2>
                         <ul class="lines">
                             <li><span><i class="fas fa-satellite-dish"></i>PlutoScan Research Scanner</span><span class="incl">Included</span></li>
-                            <li><span><i class="fas fa-star"></i>Data widget + watchlist</span><span class="incl">Included</span></li>
-                            <li><span><i class="fas fa-film"></i>18 video lessons + written guides</span><span class="incl">Included</span></li>
-                            <li><span><i class="fas fa-brain"></i>Knowledge checks with explanations</span><span class="incl">Included</span></li>
-                            <li><span><i class="fas fa-book"></i>120+ term glossary</span><span class="incl">Included</span></li>
-                            <li><span><i class="fas fa-infinity"></i>All future updates</span><span class="incl">Included</span></li>
+                            <li><span><i class="fas fa-star"></i>Data Widget and Watchlist</span><span class="incl">Included</span></li>
+                            <li><span><i class="fas fa-film"></i>18 Video Lessons and Written Guides</span><span class="incl">Included</span></li>
+                            <li><span><i class="fas fa-brain"></i>Knowledge Checks with Explanations</span><span class="incl">Included</span></li>
+                            <li><span><i class="fas fa-book"></i>120+ Term Glossary</span><span class="incl">Included</span></li>
+                            <li><span><i class="fas fa-infinity"></i>All Future Updates</span><span class="incl">Included</span></li>
                         </ul>
                         <div class="total"><span>Total today</span><div><strong>$6.99 USD</strong><small>Charged once. Taxes, if any, are shown by Stripe.</small></div></div>
                     </div>
@@ -377,7 +422,6 @@
                             </div>
 
                             <p class="fine"><i class="fas fa-lock"></i>&nbsp; Payments processed securely by Stripe. We never see your card details. By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
-                            <div class="mini-guarantee"><i class="fas fa-shield-halved"></i><div><strong>14-day refund.</strong> Full refund if you've done 4 or fewer of the 18 lessons. <a href="refunds.html">Details</a></div></div>
                         </div>
                     </div>
                 </div>
@@ -407,7 +451,6 @@
                 <details><summary>Do I need to own any crypto?</summary><div class="a">No. You can finish every lesson and use the Scanner without owning any crypto. The course is designed so you learn the safety habits before you put money in.</div></details>
                 <details><summary>Is this financial advice?</summary><div class="a">No. PlutoScan is education. The Scanner produces a research-readiness score from public data. It's a structured starting point for your own research, not a buy or sell signal.</div></details>
                 <details><summary>Can I use it on my phone?</summary><div class="a">Yes. It works in any modern browser on desktop, tablet and phone. Log in on any device to pick up your lessons where you left off.</div></details>
-                <details><summary>What if it's not for me?</summary><div class="a">Email <a href="mailto:support@plutoscan.com?subject=Refund%20request">support@plutoscan.com</a> within 14 days of purchase. If you've completed 4 or fewer of the 18 lessons, you get a full refund. See the <a href="refunds.html">Refund Policy</a>.</div></details>
             </div>
             <div class="back-to-offer reveal"><a href="#offer" class="btn btn-ghost" id="backToOffer"><i class="fas fa-arrow-up"></i> Back to My Order</a></div>
         </section>
@@ -417,7 +460,7 @@
     <div class="sticky-buy" id="stickyBuy" aria-hidden="true">
         <div class="in">
             <div class="p">$6.99</div>
-            <div class="t"><strong>PlutoScan Full Access</strong><span>One-time · lifetime access · 14-day refund</span></div>
+            <div class="t"><strong>PlutoScan Full Access</strong><span>One-Time Payment · Lifetime Access</span></div>
             <a href="#offer" class="btn btn-primary" tabindex="-1" id="stickyGo">Continue <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
