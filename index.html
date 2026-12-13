@@ -316,6 +316,11 @@
             background: radial-gradient(800px 500px at 80% 20%, rgba(108, 60, 225, .40), transparent 70%), radial-gradient(600px 400px at 10% 90%, rgba(30, 144, 255, .20), transparent 70%); }
         .stars { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 32% 62%, #fff6, transparent), radial-gradient(1.4px 1.4px at 58% 12%, #fff9, transparent), radial-gradient(1px 1px at 76% 70%, #fff5, transparent), radial-gradient(1.2px 1.2px at 90% 40%, #fff7, transparent), radial-gradient(1px 1px at 44% 88%, #fff5, transparent), radial-gradient(1px 1px at 22% 80%, #fff6, transparent), radial-gradient(1.3px 1.3px at 66% 46%, #fff6, transparent); }
         .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+        .pill2 { display: inline-flex; align-items: center; gap: 14px; padding: 10px 22px 10px 10px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 200, 87, .16), rgba(124, 92, 255, .12)); border: 1px solid rgba(255, 200, 87, .45); box-shadow: 0 14px 34px -16px rgba(255, 180, 50, .7), inset 0 1px 0 rgba(255, 255, 255, .12); }
+        .pill2 i { width: 44px; height: 44px; flex: none; border-radius: 12px; background: linear-gradient(180deg, #ffd76a, #f5a623); color: #1a1200; display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+        .pill2 i svg { width: 24px; height: 24px; }
+        .pill2 small { display: block; font-size: .72rem; font-weight: 850; letter-spacing: .16em; color: var(--gold); text-transform: uppercase; }
+        .pill2 b { display: block; font-size: 1.06rem; font-weight: 800; color: #fff; margin-top: 2px; }
         .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); border-radius: 99px; padding: 6px 14px 6px 8px; font-size: .88rem; font-weight: 700; color: #e6e0ff; }
         .pill i { width: 22px; height: 22px; border-radius: 50%; background: #22c55e; color: #fff; display: grid; place-items: center; font-style: normal; font-size: .75rem; font-weight: 900; }
         .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); font-weight: 850; margin: 16px 0 18px; }
@@ -553,7 +558,7 @@
             <div class="stars" aria-hidden="true"></div>
             <div class="container hero-grid">
                 <div>
-                    <span class="pill"><i aria-hidden="true">✓</i>The All-in-One Crypto Course for Beginners</span>
+                    <span class="pill2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></i><span><small>The All-in-One</small><b>Crypto Course for Beginners</b></span></span>
                     <h1>Everything You Need to Learn Crypto. <span>All in One Place.</span></h1>
                     <p class="hero-sub">The Full Course That Takes You from Total Beginner to Confident in Crypto. No Experience Needed.</p>
                     <div class="buy-row">
