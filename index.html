@@ -517,6 +517,17 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
+            /* ===== LIGHTER TEXT (option T2: clean and modern) ===== */
+        h1, h2, h3 { letter-spacing: -.022em; }
+        .hero h1, h2, .sec-h, .out h2, .vl h2, .cbox h2 { font-weight: 700; }
+        .hero-sub { font-weight: 450; color: #d9d5f2; }
+        .hero-price { font-weight: 750; }
+        .pill2 b { font-weight: 700; }
+        .trust { font-weight: 500; }
+        /* ===== HEADER: Log In + outlined Create Account (option N1) ===== */
+        .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 18px; border-radius: 11px; font-weight: 700; font-size: .95rem; color: #fff; border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; white-space: nowrap; transition: border-color .15s, background .15s; }
+        .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+        @media (max-width: 560px) { .btn-ghost { padding: 8px 12px; font-size: .84rem; } }
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -545,7 +556,7 @@
                 <span class="nav-user hidden" id="navUser"></span>
                 <button type="button" class="link-btn" id="navLogin">Log In</button>
                 <button type="button" class="link-btn hidden" id="navLogout">Log Out</button>
-                <button type="button" class="btn btn-primary btn-sm js-buy" id="navCta">Start Now</button>
+                <button type="button" class="btn-ghost" id="navCta">Create Account</button>
             </div>
         </div>
     </header>
@@ -729,7 +740,7 @@
             <div>
                 <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>PlutoScan</a>
                 <p style="margin-top:14px;">PlutoScan is an educational platform. Course content and the Research Scanner are provided for informational purposes only and do not constitute financial, investment, tax or legal advice. Cryptocurrency is highly volatile and you can lose some or all of your money. Always do your own research. Market data is provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> and may be delayed or inaccurate.</p>
-                <p class="copy">© <span id="year"></span> PlutoScan · plutoscan.com</p>
+                <p class="copy">© <span id="year">2025</span> PlutoScan · plutoscan.com</p>
             </div>
             <div class="foot-cols">
                 <nav class="foot-col" aria-label="Product">
@@ -989,6 +1000,8 @@
                 $('navUser').classList.toggle('hidden', !loggedIn);
                 $('navUser').textContent = loggedIn && user.email ? user.email : '';
                 const navCta = $('navCta');
+                if (loggedIn && !paid) navCta.textContent = 'Get Full Access';
+                if (!loggedIn) navCta.textContent = 'Create Account';
                 if (paid) {
                     navCta.innerHTML = '<i class="fas fa-play"></i> My Course';
                     document.body.classList.add('is-paid');
@@ -1011,13 +1024,18 @@
                 document.querySelectorAll('.hero, #enroll, .final').forEach((el) => io.observe(el));
             }
             function init() {
-                $('year').textContent = new Date().getFullYear();
                 setupMobileCta();
                 const nav = $('nav');
                 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
                 document.querySelectorAll('.js-buy').forEach((b) => b.addEventListener('click', handleBuyClick));
                 $('navLogin').addEventListener('click', () => openAuthModal('login'));
+                // Header button: Create Account when logged out, Get Full Access when logged in without a purchase, My Course after buying.
+                $('navCta').addEventListener('click', () => {
+                    const user = window.plutoscanAuth && window.plutoscanAuth.getCurrentUser();
+                    if (!user) { openAuthModal('login', 'signup'); return; }
+                    handleBuyClick();
+                });
                 $('footLogin').addEventListener('click', () => openAuthModal('login'));
                 $('navLogout').addEventListener('click', async () => {
                     await window.plutoscanAuth.logOut();
