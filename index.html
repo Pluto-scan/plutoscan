@@ -61,6 +61,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
     <style>
@@ -528,7 +529,50 @@
         .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 18px; border-radius: 11px; font-weight: 700; font-size: .95rem; color: #fff; border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; white-space: nowrap; transition: border-color .15s, background .15s; }
         .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
         @media (max-width: 560px) { .btn-ghost { padding: 8px 12px; font-size: .84rem; } }
-    </style>
+            /* ===== TECH TERMINAL LOOK: Space Grotesk headings, JetBrains Mono labels; hero h1 stays Inter ===== */
+        .eb{display:block;width:max-content;margin:0 auto 12px}.section-head .eb,.founder .eb{margin:0 0 12px}.founder .fe{grid-column:1/-1}
+        h2,.sec-h,.out h2,.scn h2,.vl h2,.cbox h2,.section-head h2{font-family:"Space Grotesk",sans-serif!important;font-weight:700!important;letter-spacing:-.02em!important}
+        .eb{font:700 .8rem/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#7ee0a8;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);padding:7px 12px;border-radius:6px}
+        .eb::before{content:"> "}
+        .oc .n,.stag,.tag,.vr .once,.road small,.trust,.micro{font-family:"JetBrains Mono",monospace!important;letter-spacing:.02em}
+        .tile{border-radius:8px!important;background:linear-gradient(180deg,rgba(124,92,255,.08),rgba(255,255,255,.02))!important}
+        .tile b,.feat,.oc p{font-family:"Space Grotesk",sans-serif}
+        .oc{border-style:dashed!important;border-radius:8px!important}
+        .founder{border-radius:10px!important;border-left:3px solid #7ee0a8!important}
+        .founder blockquote{font-family:"Space Grotesk",sans-serif;font-size:1.1rem!important}
+        .vr .big{font-family:"JetBrains Mono",monospace!important;font-weight:700!important;letter-spacing:-.04em!important}
+        .pill2{border-radius:8px!important}.pill2 small{font-family:"JetBrains Mono",monospace!important;letter-spacing:.08em!important}
+        details summary{font-family:"Space Grotesk",sans-serif}
+        .hero h1{font-family:Inter,system-ui,sans-serif!important}
+        .micro,.trust{font-size:.82rem!important}
+        .nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+        .nums span{font:700 .82rem "JetBrains Mono",monospace;color:#7ee0a8;background:rgba(34,197,94,.07);border:1px solid rgba(126,224,168,.35);padding:7px 11px;border-radius:7px}
+        .scta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px}
+        .gprice{font-family:"JetBrains Mono",monospace;color:#7ee0a8!important;text-shadow:0 0 22px rgba(126,224,168,.4);letter-spacing:-.03em}
+        .scta .gprice{font-size:1.5rem;font-weight:700}
+        .vr .big{color:#7ee0a8!important;text-shadow:0 0 26px rgba(126,224,168,.4)}
+        .vr .big sup{color:#7ee0a8!important}
+        .cmicro{justify-content:center}
+        /* top badge: terminal green (B1) */
+        .pill2{background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(34,197,94,.05));border:1px solid rgba(126,224,168,.6);box-shadow:0 0 0 4px rgba(126,224,168,.08),0 14px 34px -14px rgba(34,197,94,.6)}
+        .pill2 i{background:linear-gradient(180deg,#86efac,#22c55e);color:#052e16}
+        .pill2 small{color:#7ee0a8}
+        /* big gold buttons: larger Space Grotesk text (S1) */
+        .btn-primary.btn-lg{font-family:"Space Grotesk",sans-serif;font-size:1.32rem;font-weight:700;letter-spacing:-.01em;padding:18px 36px}
+        @media (max-width:480px){.btn-primary.btn-lg{font-size:1.2rem;padding:16px 28px}}
+        .hero-price{font-family:"JetBrains Mono",monospace;color:#7ee0a8;text-shadow:0 0 22px rgba(126,224,168,.45);letter-spacing:-.04em;display:inline-flex;align-items:baseline;gap:8px}
+        .hero-price small{font:600 .9rem "JetBrains Mono",monospace;color:#a9a4cf;letter-spacing:0;text-shadow:none}
+    /* Get Full Access button label (G5): lock icon + tracked caps */
+.kc{display:inline-flex;align-items:center;gap:9px;letter-spacing:.1em;text-transform:uppercase}.btn-lg .kc{font-size:1.08rem}.kc svg{flex:none}
+/* Twinkling stars in the hero (brought back from the Oct 2026 site) */
+.stars{overflow:hidden}.stars span{position:absolute;background:#fff;border-radius:50%;animation:twinkle 4s infinite alternate}
+@keyframes twinkle{from{opacity:.08}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.stars span{animation:none;opacity:.35}}
+/* Slightly bigger logo + name in the top header */
+.nav .brand{font-size:1.45rem;gap:11px}.nav .brand-mark{width:42px;height:42px}
+@media (max-width:480px){.nav .brand{font-size:1.28rem;gap:9px}.nav .brand-mark{width:36px;height:36px}}
+@media (max-width:370px){.nav .brand{font-size:1.16rem;gap:7px}.nav .brand-mark{width:32px;height:32px}}
+</style>
 
     <!-- Firebase (Auth + Realtime Database) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -546,12 +590,6 @@
     <header class="nav" id="nav">
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="PlutoScan home"><span class="brand-mark" aria-hidden="true"></span>PlutoScan</a>
-            <nav class="nav-links" aria-label="Sections">
-                <a href="#included">What You'll Learn</a>
-                <a href="#scanner">Scanner</a>
-                <a href="#lessons">Lessons</a>
-                <a href="#faq">FAQ</a>
-            </nav>
             <div class="nav-actions">
                 <span class="nav-user hidden" id="navUser"></span>
                 <button type="button" class="link-btn" id="navLogin">Log In</button>
@@ -566,18 +604,18 @@
     <main id="top">
         <!-- ===== HERO ===== -->
         <section class="hero">
-            <div class="stars" aria-hidden="true"></div>
+            <div class="stars" id="stars" aria-hidden="true"></div>
             <div class="container hero-grid">
                 <div>
                     <span class="pill2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></i><span><small>The All-in-One</small><b>Crypto Course for Beginners</b></span></span>
                     <h1>Everything You Need to Learn Crypto. <span>All in One Place.</span></h1>
                     <p class="hero-sub">The Full Course That Takes You from Total Beginner to Confident in Crypto. No Experience Needed.</p>
                     <div class="buy-row">
-                        <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Start Now</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
-                        <span class="hero-price">Only $6.99</span>
+                        <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+                        <span class="hero-price"><small>Only</small>$6.99</span>
                     </div>
                     <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
-                    <div class="trust"><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Start from Zero</span><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Learn in the Proper Order</span><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Phone or Desktop</span></div>
+                    <div class="nums"><span>18 Lessons</span><span>18 Videos</span></div>
                 </div>
                 <!-- Drawing of the course on a phone (phase names only; no lesson titles on the public site). -->
                 <div class="dw">
@@ -606,7 +644,7 @@
         <!-- ===== INCLUDED ===== -->
         <section class="inc" id="included">
             <div class="container">
-                <h2 class="sec-h">One Course. Everything Included.</h2>
+                <span class="eb">What's Inside</span><h2 class="sec-h">One Course. Everything Included.</h2>
                 <p class="sec-l">No more jumping between videos, forums and blogs. It's all right here.</p>
                 <div class="strip"><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><b>18 Video Lessons</b><span>Short, Plain-English Videos</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><b>Written Guides</b><span>Read Along at Your Own Pace</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><b>Quick Checks</b><span>An Explanation for Every Answer</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><b>120+ Term Glossary</b><span>Every Crypto Word, Explained</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><b>Research Scanner</b><span>Check Any Coin, from Day One</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 8.5c-2 0-3.5 1.6-3.5 3.5S5 15.5 7 15.5c3.5 0 6.5-7 10-7 2 0 3.5 1.6 3.5 3.5S19 15.5 17 15.5c-3.5 0-6.5-7-10-7z"/></svg></span><b>Lifetime Access</b><span>Plus All Future Updates</span></div></div>
             </div>
@@ -616,7 +654,7 @@
         <!-- ===== OUTCOMES ===== -->
         <section class="out">
             <div class="container">
-                <h2>What You'll Be Able to Do.</h2>
+                <span class="eb">Your Results</span><h2>What You'll Be Able to Do.</h2>
                 <div class="og">
                     <div class="oc"><span class="n">After Step 1</span><p>Explain How Crypto Actually Works</p></div>
                     <div class="oc"><span class="n">After Step 2</span><p>Set Up and Protect Your Own Wallet</p></div>
@@ -636,6 +674,7 @@
    <div class="feat"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span>Live Market Data</div>
    <div class="feat"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>One Clear Score</div>
   </div>
+  <div class="scta"><button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Unlock All 12 Checks</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button><span class="gprice">$6.99</span></div>
   <p class="sfine">Example scan with example data. A research aid, never a buy or sell signal. Market data from CoinGecko can be delayed.</p>
  </div>
  <div class="stage" id="scanStage" data-nosnippet><div class="badge b1"><i>✓</i>Live Data Loaded</div><div class="badge b2"><i>★</i>12 of 12 Checked</div>
@@ -664,7 +703,7 @@
         <!-- ===== FOUNDER ===== -->
         <section class="section" id="about" style="padding-top:8px">
             <div class="container">
-                <div class="founder">
+                <div class="founder"><span class="eb fe">From the Founder</span>
                     <img src="icons/founder.jpg" alt="Justin, Founder of PlutoScan" width="96" height="96" loading="lazy" />
                     <div>
                         <blockquote>Hi, I'm Justin. Crypto felt confusing and full of hype, so I built PlutoScan to give regular people a quick, honest look at any coin. I put everything I wish I'd had when I started into one place: clear lessons in the right order, and a Scanner that does the busy work for you. No hype, no buy signals, just the knowledge to make your own decisions.</blockquote>
@@ -688,7 +727,7 @@
                         <span class="once">Full Access · One-Time Payment</span>
                         <div class="big"><sup>$</sup>6.99</div>
                         <span class="per">One Low Price. Everything Included.</span>
-                        <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Start Now</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+                        <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
                         <p class="fine">No Subscription. Nothing Else to Buy.</p>
                         <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure Checkout by Stripe</div>
                     </div>
@@ -699,7 +738,7 @@
         <!-- ===== LESSONS ROADMAP ===== -->
         <section class="road" id="lessons">
             <div class="container">
-                <h2 class="sec-h">From Zero to Confident in 5 Steps.</h2>
+                <span class="eb">Your Path</span><h2 class="sec-h">From Zero to Confident in 5 Steps.</h2>
                 <p class="sec-l">Each lesson unlocks after the one before it, so nothing gets skipped.</p>
                 <div class="path">
                     <div class="stop start"><div class="dot">YOU</div><b>Total Beginner</b><span>No Experience Needed</span></div>
@@ -714,8 +753,9 @@
             <div class="container">
                 <div class="cbox">
                     <h2>The Only Place You Need to <span class="gold">Learn Crypto.</span></h2>
-                    <p>Everything You Need to Know, All in One Place, for Just <b class="gold">$6.99</b>.</p>
-                    <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Start Now</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+                    <p>Everything You Need to Know, All in One Place, for Just <b class="gprice">$6.99</b>.</p>
+                    <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+                    <div class="micro cmicro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
                 </div>
             </div>
         </section>
@@ -723,8 +763,10 @@
         <!-- ===== FAQ ===== -->
         <section class="section" id="faq" style="padding-top:8px">
             <div class="container">
-                <div class="section-head"><h2>Quick Answers</h2></div>
+                <span class="eb">Before You Start</span><div class="section-head"><h2>Quick Answers</h2></div>
                 <div class="faq">
+                    <details><summary>How Long Does the Course Take?</summary><div class="a">There are 18 short lessons, each with its own video, a written guide and a quick check. Go at your own pace, on your phone or computer.</div></details>
+                    <details><summary>What If I Get Stuck?</summary><div class="a">Email <a href="mailto:support@plutoscan.com">support@plutoscan.com</a> and Justin will help you.</div></details>
                     <details><summary>When can I use the Research Scanner?</summary><div class="a" id="faqScanner">Right away. The Scanner is open from day one, and every check names the lesson that explains it. It is a research aid, never a buy or sell signal.</div></details>
                     <details><summary>Do I need any crypto experience?</summary><div class="a">None. Lesson 1 starts from zero and each lesson unlocks only after the one before it, so you learn everything in the right order.</div></details>
                     <details><summary>Is this financial advice? Will you tell me what to buy?</summary><div class="a">No. PlutoScan is education and a research aid. We never recommend coins or give buy or sell signals.</div></details>
@@ -769,7 +811,7 @@
     <div class="mobile-cta" id="mobileCta" aria-hidden="true">
         <div class="mc-mark" aria-hidden="true"></div>
         <div class="mc-text"><strong>PlutoScan Full Access</strong>$6.99 · One-Time Payment</div>
-        <button type="button" class="btn btn-primary js-buy" tabindex="-1"><span class="js-cta-label">Start Now</span></button>
+        <button type="button" class="btn btn-primary js-buy" tabindex="-1"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span></button>
     </div>
 
     <!-- ===== AUTH MODAL ===== -->
@@ -1005,7 +1047,7 @@
                 if (paid) {
                     navCta.innerHTML = '<i class="fas fa-play"></i> My Course';
                     document.body.classList.add('is-paid');
-                    document.querySelectorAll('.js-cta-label').forEach((el) => { el.textContent = 'Continue Learning'; });
+                    document.querySelectorAll('.js-cta-label').forEach((el) => { el.classList.remove('kc'); el.textContent = 'Continue Learning'; });
                     $('mobileCta').classList.add('hidden');
                 }
             }
@@ -1106,6 +1148,17 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash==='#final'){finalState();return;}
   let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(e=>e.isIntersecting)){started=true;stage.classList.add('in');setTimeout(()=>stage.classList.add('idle'),1300);run();}},{threshold:.3});
   reset();io.observe(stage);
+})();
+</script>
+<script>
+(function makeStars(){
+  var box=document.getElementById('stars'); if(!box) return;
+  var count=window.innerWidth<640?35:70;
+  for(var i=0;i<count;i++){
+    var s=document.createElement('span'); var size=1+Math.random()*2.2;
+    s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+size+'px;height:'+size+'px;animation-delay:'+(Math.random()*6)+'s';
+    box.appendChild(s);
+  }
 })();
 </script>
 </body>
