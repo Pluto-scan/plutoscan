@@ -564,6 +564,14 @@
         .hero-price small{font:600 .9rem "JetBrains Mono",monospace;color:#a9a4cf;letter-spacing:0;text-shadow:none}
     /* Get Full Access button label (G5): lock icon + tracked caps */
 .kc{display:inline-flex;align-items:center;gap:9px;letter-spacing:.1em;text-transform:uppercase}.btn-lg .kc{font-size:1.08rem}.kc svg{flex:none}
+/* Twinkling stars in the hero (brought back from the Oct 2026 site) */
+.stars{overflow:hidden}.stars span{position:absolute;background:#fff;border-radius:50%;animation:twinkle 4s infinite alternate}
+@keyframes twinkle{from{opacity:.08}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.stars span{animation:none;opacity:.35}}
+/* Slightly bigger logo + name in the top header */
+.nav .brand{font-size:1.45rem;gap:11px}.nav .brand-mark{width:42px;height:42px}
+@media (max-width:480px){.nav .brand{font-size:1.28rem;gap:9px}.nav .brand-mark{width:36px;height:36px}}
+@media (max-width:370px){.nav .brand{font-size:1.16rem;gap:7px}.nav .brand-mark{width:32px;height:32px}}
 </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -596,7 +604,7 @@
     <main id="top">
         <!-- ===== HERO ===== -->
         <section class="hero">
-            <div class="stars" aria-hidden="true"></div>
+            <div class="stars" id="stars" aria-hidden="true"></div>
             <div class="container hero-grid">
                 <div>
                     <span class="pill2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></i><span><small>The All-in-One</small><b>Crypto Course for Beginners</b></span></span>
@@ -1140,6 +1148,17 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash==='#final'){finalState();return;}
   let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(e=>e.isIntersecting)){started=true;stage.classList.add('in');setTimeout(()=>stage.classList.add('idle'),1300);run();}},{threshold:.3});
   reset();io.observe(stage);
+})();
+</script>
+<script>
+(function makeStars(){
+  var box=document.getElementById('stars'); if(!box) return;
+  var count=window.innerWidth<640?35:70;
+  for(var i=0;i<count;i++){
+    var s=document.createElement('span'); var size=1+Math.random()*2.2;
+    s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+size+'px;height:'+size+'px;animation-delay:'+(Math.random()*6)+'s';
+    box.appendChild(s);
+  }
 })();
 </script>
 </body>
