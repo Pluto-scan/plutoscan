@@ -61,6 +61,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
     <style>
@@ -528,6 +529,22 @@
         .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 18px; border-radius: 11px; font-weight: 700; font-size: .95rem; color: #fff; border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; white-space: nowrap; transition: border-color .15s, background .15s; }
         .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
         @media (max-width: 560px) { .btn-ghost { padding: 8px 12px; font-size: .84rem; } }
+            /* ===== TECH TERMINAL LOOK: Space Grotesk headings, JetBrains Mono labels; hero h1 stays Inter ===== */
+        .eb{display:block;width:max-content;margin:0 auto 12px}.section-head .eb,.founder .eb{margin:0 0 12px}.founder .fe{grid-column:1/-1}
+        h2,.sec-h,.out h2,.scn h2,.vl h2,.cbox h2,.section-head h2{font-family:"Space Grotesk",sans-serif!important;font-weight:700!important;letter-spacing:-.02em!important}
+        .eb{font:700 .8rem/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#7ee0a8;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);padding:7px 12px;border-radius:6px}
+        .eb::before{content:"> "}
+        .oc .n,.stag,.tag,.vr .once,.road small,.trust,.micro{font-family:"JetBrains Mono",monospace!important;letter-spacing:.02em}
+        .tile{border-radius:8px!important;background:linear-gradient(180deg,rgba(124,92,255,.08),rgba(255,255,255,.02))!important}
+        .tile b,.feat,.oc p{font-family:"Space Grotesk",sans-serif}
+        .oc{border-style:dashed!important;border-radius:8px!important}
+        .founder{border-radius:10px!important;border-left:3px solid #7ee0a8!important}
+        .founder blockquote{font-family:"Space Grotesk",sans-serif;font-size:1.1rem!important}
+        .vr .big{font-family:"JetBrains Mono",monospace!important;font-weight:700!important;letter-spacing:-.04em!important}
+        .pill2{border-radius:8px!important}.pill2 small{font-family:"JetBrains Mono",monospace!important;letter-spacing:.08em!important}
+        details summary{font-family:"Space Grotesk",sans-serif}
+        .hero h1{font-family:Inter,system-ui,sans-serif!important}
+        .micro,.trust{font-size:.82rem!important}
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -606,7 +623,7 @@
         <!-- ===== INCLUDED ===== -->
         <section class="inc" id="included">
             <div class="container">
-                <h2 class="sec-h">One Course. Everything Included.</h2>
+                <span class="eb">What's Inside</span><h2 class="sec-h">One Course. Everything Included.</h2>
                 <p class="sec-l">No more jumping between videos, forums and blogs. It's all right here.</p>
                 <div class="strip"><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><b>18 Video Lessons</b><span>Short, Plain-English Videos</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><b>Written Guides</b><span>Read Along at Your Own Pace</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><b>Quick Checks</b><span>An Explanation for Every Answer</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><b>120+ Term Glossary</b><span>Every Crypto Word, Explained</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><b>Research Scanner</b><span>Check Any Coin, from Day One</span></div><div class="tile"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 8.5c-2 0-3.5 1.6-3.5 3.5S5 15.5 7 15.5c3.5 0 6.5-7 10-7 2 0 3.5 1.6 3.5 3.5S19 15.5 17 15.5c-3.5 0-6.5-7-10-7z"/></svg></span><b>Lifetime Access</b><span>Plus All Future Updates</span></div></div>
             </div>
@@ -616,7 +633,7 @@
         <!-- ===== OUTCOMES ===== -->
         <section class="out">
             <div class="container">
-                <h2>What You'll Be Able to Do.</h2>
+                <span class="eb">Your Results</span><h2>What You'll Be Able to Do.</h2>
                 <div class="og">
                     <div class="oc"><span class="n">After Step 1</span><p>Explain How Crypto Actually Works</p></div>
                     <div class="oc"><span class="n">After Step 2</span><p>Set Up and Protect Your Own Wallet</p></div>
@@ -664,7 +681,7 @@
         <!-- ===== FOUNDER ===== -->
         <section class="section" id="about" style="padding-top:8px">
             <div class="container">
-                <div class="founder">
+                <div class="founder"><span class="eb fe">From the Founder</span>
                     <img src="icons/founder.jpg" alt="Justin, Founder of PlutoScan" width="96" height="96" loading="lazy" />
                     <div>
                         <blockquote>Hi, I'm Justin. Crypto felt confusing and full of hype, so I built PlutoScan to give regular people a quick, honest look at any coin. I put everything I wish I'd had when I started into one place: clear lessons in the right order, and a Scanner that does the busy work for you. No hype, no buy signals, just the knowledge to make your own decisions.</blockquote>
@@ -699,7 +716,7 @@
         <!-- ===== LESSONS ROADMAP ===== -->
         <section class="road" id="lessons">
             <div class="container">
-                <h2 class="sec-h">From Zero to Confident in 5 Steps.</h2>
+                <span class="eb">Your Path</span><h2 class="sec-h">From Zero to Confident in 5 Steps.</h2>
                 <p class="sec-l">Each lesson unlocks after the one before it, so nothing gets skipped.</p>
                 <div class="path">
                     <div class="stop start"><div class="dot">YOU</div><b>Total Beginner</b><span>No Experience Needed</span></div>
@@ -723,7 +740,7 @@
         <!-- ===== FAQ ===== -->
         <section class="section" id="faq" style="padding-top:8px">
             <div class="container">
-                <div class="section-head"><h2>Quick Answers</h2></div>
+                <span class="eb">Before You Start</span><div class="section-head"><h2>Quick Answers</h2></div>
                 <div class="faq">
                     <details><summary>When can I use the Research Scanner?</summary><div class="a" id="faqScanner">Right away. The Scanner is open from day one, and every check names the lesson that explains it. It is a research aid, never a buy or sell signal.</div></details>
                     <details><summary>Do I need any crypto experience?</summary><div class="a">None. Lesson 1 starts from zero and each lesson unlocks only after the one before it, so you learn everything in the right order.</div></details>
