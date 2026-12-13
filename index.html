@@ -292,11 +292,35 @@
         .btn-sm { padding: 10px 20px; font-size: .95rem; border-radius: 11px; }
         .btn svg { width: 19px; height: 19px; }
 
+
+        /* button shine (1) */
+        .btn-primary { position: relative; overflow: hidden; }
+        .btn-primary::after { content: ''; position: absolute; top: 0; left: -60%; width: 35%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); animation: btnShine 5s ease-in-out infinite; pointer-events: none; }
+        @keyframes btnShine { 0%, 76% { left: -60%; } 100% { left: 130%; } }
+        /* reassurance line under buttons (2, 8) */
+        .micro { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .9rem; color: #cfcbe8; font-weight: 600; }
+        .micro svg { width: 15px; height: 15px; color: #22c55e; flex: none; }
+        .vr .micro { justify-content: center; margin-top: 8px; }
+        /* outcomes (5) */
+        .out { padding: 34px 0 6px; }
+        .out h2 { text-align: center; font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 850; letter-spacing: -.03em; margin-bottom: 26px; }
+        .out .og { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1000px; margin: 0 auto; }
+        .out .oc { background: linear-gradient(180deg, rgba(245, 185, 66, .12), rgba(255, 255, 255, .03)); border: 1px solid rgba(245, 185, 66, .35); border-radius: 16px; padding: 20px; }
+        .out .oc .n { color: var(--gold); font-weight: 850; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+        .out .oc p { font-weight: 750; font-size: 1.05rem; margin-top: 8px; line-height: 1.3; color: #fff; }
+        @media (max-width: 800px) { .out .og { grid-template-columns: 1fr 1fr; gap: 12px; } .out .oc { padding: 16px; } .out .oc p { font-size: .98rem; } }
+        @media (prefers-reduced-motion: reduce) { .btn-primary::after { animation: none; display: none; } }
+
         /* ===== HERO ===== */
         .hero { position: relative; overflow: hidden; padding: 30px 0 60px;
             background: radial-gradient(800px 500px at 80% 20%, rgba(108, 60, 225, .40), transparent 70%), radial-gradient(600px 400px at 10% 90%, rgba(30, 144, 255, .20), transparent 70%); }
         .stars { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 32% 62%, #fff6, transparent), radial-gradient(1.4px 1.4px at 58% 12%, #fff9, transparent), radial-gradient(1px 1px at 76% 70%, #fff5, transparent), radial-gradient(1.2px 1.2px at 90% 40%, #fff7, transparent), radial-gradient(1px 1px at 44% 88%, #fff5, transparent), radial-gradient(1px 1px at 22% 80%, #fff6, transparent), radial-gradient(1.3px 1.3px at 66% 46%, #fff6, transparent); }
         .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+        .pill2 { display: inline-flex; align-items: center; gap: 14px; padding: 10px 22px 10px 10px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 200, 87, .16), rgba(124, 92, 255, .12)); border: 1px solid rgba(255, 200, 87, .45); box-shadow: 0 14px 34px -16px rgba(255, 180, 50, .7), inset 0 1px 0 rgba(255, 255, 255, .12); }
+        .pill2 i { width: 44px; height: 44px; flex: none; border-radius: 12px; background: linear-gradient(180deg, #ffd76a, #f5a623); color: #1a1200; display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+        .pill2 i svg { width: 24px; height: 24px; }
+        .pill2 small { display: block; font-size: .72rem; font-weight: 850; letter-spacing: .16em; color: var(--gold); text-transform: uppercase; }
+        .pill2 b { display: block; font-size: 1.06rem; font-weight: 800; color: #fff; margin-top: 2px; }
         .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); border-radius: 99px; padding: 6px 14px 6px 8px; font-size: .88rem; font-weight: 700; color: #e6e0ff; }
         .pill i { width: 22px; height: 22px; border-radius: 50%; background: #22c55e; color: #fff; display: grid; place-items: center; font-style: normal; font-size: .75rem; font-weight: 900; }
         .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); font-weight: 850; margin: 16px 0 18px; }
@@ -534,13 +558,14 @@
             <div class="stars" aria-hidden="true"></div>
             <div class="container hero-grid">
                 <div>
-                    <span class="pill"><i aria-hidden="true">✓</i>The All-in-One Crypto Course for Beginners</span>
+                    <span class="pill2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></i><span><small>The All-in-One</small><b>Crypto Course for Beginners</b></span></span>
                     <h1>Everything You Need to Learn Crypto. <span>All in One Place.</span></h1>
                     <p class="hero-sub">The Full Course That Takes You from Total Beginner to Confident in Crypto. No Experience Needed.</p>
                     <div class="buy-row">
                         <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Start Now</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
                         <span class="hero-price">Only $6.99</span>
                     </div>
+                    <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
                     <div class="trust"><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Start from Zero</span><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Learn in the Proper Order</span><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Phone or Desktop</span></div>
                 </div>
                 <!-- Drawing of the course on a phone (phase names only; no lesson titles on the public site). -->
@@ -577,6 +602,19 @@
         </section>
 
         <!-- ===== RESEARCH SCANNER ===== -->
+        <!-- ===== OUTCOMES ===== -->
+        <section class="out">
+            <div class="container">
+                <h2>What You'll Be Able to Do.</h2>
+                <div class="og">
+                    <div class="oc"><span class="n">After Step 1</span><p>Explain How Crypto Actually Works</p></div>
+                    <div class="oc"><span class="n">After Step 2</span><p>Set Up and Protect Your Own Wallet</p></div>
+                    <div class="oc"><span class="n">After Step 3</span><p>Spot Common Scams and Hidden Fees</p></div>
+                    <div class="oc"><span class="n">After Steps 4–5</span><p>Read Market Data and Research Any Coin</p></div>
+                </div>
+            </div>
+        </section>
+
         <section class="scn" id="scanner"><div class="container sx">
  <div>
   <span class="stag"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>Included With Every Membership</span>
@@ -611,6 +649,20 @@
  </div></div>
 </div></section>
 
+
+        <!-- ===== FOUNDER ===== -->
+        <section class="section" id="about" style="padding-top:8px">
+            <div class="container">
+                <div class="founder">
+                    <img src="icons/founder.jpg" alt="Justin, Founder of PlutoScan" width="96" height="96" loading="lazy" />
+                    <div>
+                        <blockquote>Hi, I'm Justin. Crypto felt confusing and full of hype, so I built PlutoScan to give regular people a quick, honest look at any coin. I put everything I wish I'd had when I started into one place: clear lessons in the right order, and a Scanner that does the busy work for you. No hype, no buy signals, just the knowledge to make your own decisions.</blockquote>
+                        <div class="who">Justin, Founder of PlutoScan · <a href="mailto:support@plutoscan.com">support@plutoscan.com</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ===== VALUE / PRICE ===== -->
         <section class="value" id="enroll">
             <div class="container">
@@ -627,6 +679,7 @@
                         <span class="per">One Low Price. Everything Included.</span>
                         <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Start Now</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
                         <p class="fine">No Subscription. Nothing Else to Buy.</p>
+                        <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure Checkout by Stripe</div>
                     </div>
                 </div>
             </div>
@@ -641,19 +694,6 @@
                     <div class="stop start"><div class="dot">YOU</div><b>Total Beginner</b><span>No Experience Needed</span></div>
                     <div class="stop"><div class="dot">1</div><b>The Launchpad</b><span>How Crypto Actually Works</span><small>3 Lessons</small></div><div class="stop"><div class="dot">2</div><b>Navigating the Nebula</b><span>Wallets and Self-Custody</span><small>5 Lessons</small></div><div class="stop"><div class="dot">3</div><b>Gravity Wells</b><span>Scams, Emotions and Fees</span><small>3 Lessons</small></div><div class="stop"><div class="dot">4</div><b>The Atlas</b><span>Reading Market Data</span><small>4 Lessons</small></div><div class="stop"><div class="dot">5</div><b>Mission Control</b><span>Your Research System</span><small>3 Lessons</small></div>
                     <div class="stop end"><div class="dot">★</div><b>Ready</b><span>Research Coins on Your Own</span></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== FOUNDER ===== -->
-        <section class="section" id="about" style="padding-top:8px">
-            <div class="container">
-                <div class="founder">
-                    <img src="icons/founder.jpg" alt="Justin, Founder of PlutoScan" width="96" height="96" loading="lazy" />
-                    <div>
-                        <blockquote>Hi, I'm Justin. Crypto felt confusing and full of hype, so I built PlutoScan to give regular people a quick, honest look at any coin. I put everything I wish I'd had when I started into one place: clear lessons in the right order, and a Scanner that does the busy work for you. No hype, no buy signals, just the knowledge to make your own decisions.</blockquote>
-                        <div class="who">Justin, Founder of PlutoScan · <a href="mailto:support@plutoscan.com">support@plutoscan.com</a></div>
-                    </div>
                 </div>
             </div>
         </section>

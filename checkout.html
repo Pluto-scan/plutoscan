@@ -329,6 +329,10 @@
         #pageLoader { background: var(--bg) !important; }
         .loader-ring { border-color: rgba(255, 255, 255, .1); border-top-color: var(--gold); }
         .lead.subtitle { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 700; color: var(--text); letter-spacing: -0.015em; line-height: 1.35; max-width: 680px; }
+            /* payment logos (12) */
+        .paylogos { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 16px; font-size: 2rem; color: #e9e6ff; opacity: .92; }
+        .paylogos .fa-google-pay { font-size: 2.5rem; }
+
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -400,7 +404,7 @@
                             <!-- Step 1: review -->
                             <div id="reviewStep">
                                 <div class="signed-in hidden" id="signedIn"><i class="fas fa-circle-check"></i><span id="signedInEmail"></span><button type="button" id="switchAccount">Switch</button></div>
-                                <button type="button" class="btn btn-primary btn-block" id="continueBtn"><i class="fas fa-lock"></i> <span id="continueLabel">Continue to Secure Checkout</span></button>
+                                <button type="button" class="btn btn-primary btn-block" id="continueBtn"><i class="fas fa-lock"></i> <span id="continueLabel">Continue to Checkout · $6.99</span></button>
                             </div>
 
                             <!-- Step 2: account (only when signed out) -->
@@ -421,6 +425,7 @@
                                 <div class="auth-toggle" id="authToggle"></div>
                             </div>
 
+                            <div class="paylogos" aria-label="Accepted payment methods: Visa, Mastercard, American Express, Apple Pay, Google Pay"><i class="fa-brands fa-cc-visa" title="Visa"></i><i class="fa-brands fa-cc-mastercard" title="Mastercard"></i><i class="fa-brands fa-cc-amex" title="American Express"></i><i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i><i class="fa-brands fa-google-pay" title="Google Pay"></i></div>
                             <p class="fine"><i class="fas fa-lock"></i>&nbsp; Payments processed securely by Stripe. We never see your card details. By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
                         </div>
                     </div>
@@ -549,7 +554,7 @@
                     window.plutoscanAuth.report('checkout', { step: 'failed', reason: err && err.message });
                     hideLoader();
                     setStep(1);
-                    $('continueLabel').textContent = 'Try Again: Continue to Secure Checkout';
+                    $('continueLabel').textContent = 'Try Again: Continue to Checkout · $6.99';
                     const code = err && err.status ? 'error ' + err.status : 'no answer from the server';
                     alertBox('We couldn\'t start checkout (' + code + '). Please try again in a moment.');
                 }
@@ -645,7 +650,7 @@
                     await window.plutoscanAuth.logOut();
                     paid = false;
                     renderUser(null, false);
-                    $('continueLabel').textContent = 'Continue to Secure Checkout';
+                    $('continueLabel').textContent = 'Continue to Checkout · $6.99';
                     $('continueBtn').querySelector('i').className = 'fas fa-lock';
                 });
 
