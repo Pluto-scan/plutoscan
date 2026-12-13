@@ -545,6 +545,14 @@
         details summary{font-family:"Space Grotesk",sans-serif}
         .hero h1{font-family:Inter,system-ui,sans-serif!important}
         .micro,.trust{font-size:.82rem!important}
+        .nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+        .nums span{font:700 .82rem "JetBrains Mono",monospace;color:#7ee0a8;background:rgba(34,197,94,.07);border:1px solid rgba(126,224,168,.35);padding:7px 11px;border-radius:7px}
+        .scta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px}
+        .gprice{font-family:"JetBrains Mono",monospace;color:#7ee0a8!important;text-shadow:0 0 22px rgba(126,224,168,.4);letter-spacing:-.03em}
+        .scta .gprice{font-size:1.5rem;font-weight:700}
+        .vr .big{color:#7ee0a8!important;text-shadow:0 0 26px rgba(126,224,168,.4)}
+        .vr .big sup{color:#7ee0a8!important}
+        .cmicro{justify-content:center}
         .hero-price{font-family:"JetBrains Mono",monospace;color:#7ee0a8;text-shadow:0 0 22px rgba(126,224,168,.45);letter-spacing:-.04em;display:inline-flex;align-items:baseline;gap:8px}
         .hero-price small{font:600 .9rem "JetBrains Mono",monospace;color:#a9a4cf;letter-spacing:0;text-shadow:none}
     </style>
@@ -565,12 +573,6 @@
     <header class="nav" id="nav">
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="PlutoScan home"><span class="brand-mark" aria-hidden="true"></span>PlutoScan</a>
-            <nav class="nav-links" aria-label="Sections">
-                <a href="#included">What You'll Learn</a>
-                <a href="#scanner">Scanner</a>
-                <a href="#lessons">Lessons</a>
-                <a href="#faq">FAQ</a>
-            </nav>
             <div class="nav-actions">
                 <span class="nav-user hidden" id="navUser"></span>
                 <button type="button" class="link-btn" id="navLogin">Log In</button>
@@ -596,7 +598,7 @@
                         <span class="hero-price"><small>Only</small>$6.99</span>
                     </div>
                     <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
-                    <div class="trust"><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Start from Zero</span><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Learn in the Proper Order</span><span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Phone or Desktop</span></div>
+                    <div class="nums"><span>18 Lessons</span><span>18 Videos</span></div>
                 </div>
                 <!-- Drawing of the course on a phone (phase names only; no lesson titles on the public site). -->
                 <div class="dw">
@@ -655,6 +657,7 @@
    <div class="feat"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span>Live Market Data</div>
    <div class="feat"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>One Clear Score</div>
   </div>
+  <div class="scta"><button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Unlock All 12 Checks</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button><span class="gprice">$6.99</span></div>
   <p class="sfine">Example scan with example data. A research aid, never a buy or sell signal. Market data from CoinGecko can be delayed.</p>
  </div>
  <div class="stage" id="scanStage" data-nosnippet><div class="badge b1"><i>✓</i>Live Data Loaded</div><div class="badge b2"><i>★</i>12 of 12 Checked</div>
@@ -733,8 +736,9 @@
             <div class="container">
                 <div class="cbox">
                     <h2>The Only Place You Need to <span class="gold">Learn Crypto.</span></h2>
-                    <p>Everything You Need to Know, All in One Place, for Just <b class="gold">$6.99</b>.</p>
+                    <p>Everything You Need to Know, All in One Place, for Just <b class="gprice">$6.99</b>.</p>
                     <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Start Now</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+                    <div class="micro cmicro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
                 </div>
             </div>
         </section>
@@ -744,6 +748,8 @@
             <div class="container">
                 <span class="eb">Before You Start</span><div class="section-head"><h2>Quick Answers</h2></div>
                 <div class="faq">
+                    <details><summary>How Long Does the Course Take?</summary><div class="a">There are 18 short lessons, each with its own video, a written guide and a quick check. Go at your own pace, on your phone or computer.</div></details>
+                    <details><summary>What If I Get Stuck?</summary><div class="a">Email <a href="mailto:support@plutoscan.com">support@plutoscan.com</a> and Justin will help you.</div></details>
                     <details><summary>When can I use the Research Scanner?</summary><div class="a" id="faqScanner">Right away. The Scanner is open from day one, and every check names the lesson that explains it. It is a research aid, never a buy or sell signal.</div></details>
                     <details><summary>Do I need any crypto experience?</summary><div class="a">None. Lesson 1 starts from zero and each lesson unlocks only after the one before it, so you learn everything in the right order.</div></details>
                     <details><summary>Is this financial advice? Will you tell me what to buy?</summary><div class="a">No. PlutoScan is education and a research aid. We never recommend coins or give buy or sell signals.</div></details>
