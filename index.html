@@ -517,6 +517,17 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
+            /* ===== LIGHTER TEXT (option T2: clean and modern) ===== */
+        h1, h2, h3 { letter-spacing: -.022em; }
+        .hero h1, h2, .sec-h, .out h2, .vl h2, .cbox h2 { font-weight: 700; }
+        .hero-sub { font-weight: 450; color: #d9d5f2; }
+        .hero-price { font-weight: 750; }
+        .pill2 b { font-weight: 700; }
+        .trust { font-weight: 500; }
+        /* ===== HEADER: Log In + outlined Create Account (option N1) ===== */
+        .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 18px; border-radius: 11px; font-weight: 700; font-size: .95rem; color: #fff; border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; white-space: nowrap; transition: border-color .15s, background .15s; }
+        .btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+        @media (max-width: 560px) { .btn-ghost { padding: 8px 12px; font-size: .84rem; } }
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -545,7 +556,7 @@
                 <span class="nav-user hidden" id="navUser"></span>
                 <button type="button" class="link-btn" id="navLogin">Log In</button>
                 <button type="button" class="link-btn hidden" id="navLogout">Log Out</button>
-                <button type="button" class="btn btn-primary btn-sm js-buy" id="navCta">Start Now</button>
+                <button type="button" class="btn-ghost" id="navCta">Create Account</button>
             </div>
         </div>
     </header>
@@ -989,6 +1000,8 @@
                 $('navUser').classList.toggle('hidden', !loggedIn);
                 $('navUser').textContent = loggedIn && user.email ? user.email : '';
                 const navCta = $('navCta');
+                if (loggedIn && !paid) navCta.textContent = 'Get Full Access';
+                if (!loggedIn) navCta.textContent = 'Create Account';
                 if (paid) {
                     navCta.innerHTML = '<i class="fas fa-play"></i> My Course';
                     document.body.classList.add('is-paid');
@@ -1018,6 +1031,12 @@
 
                 document.querySelectorAll('.js-buy').forEach((b) => b.addEventListener('click', handleBuyClick));
                 $('navLogin').addEventListener('click', () => openAuthModal('login'));
+                // Header button: Create Account when logged out, Get Full Access when logged in without a purchase, My Course after buying.
+                $('navCta').addEventListener('click', () => {
+                    const user = window.plutoscanAuth && window.plutoscanAuth.getCurrentUser();
+                    if (!user) { openAuthModal('login', 'signup'); return; }
+                    handleBuyClick();
+                });
                 $('footLogin').addEventListener('click', () => openAuthModal('login'));
                 $('navLogout').addEventListener('click', async () => {
                     await window.plutoscanAuth.logOut();
