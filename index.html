@@ -740,7 +740,7 @@
             <div>
                 <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>PlutoScan</a>
                 <p style="margin-top:14px;">PlutoScan is an educational platform. Course content and the Research Scanner are provided for informational purposes only and do not constitute financial, investment, tax or legal advice. Cryptocurrency is highly volatile and you can lose some or all of your money. Always do your own research. Market data is provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> and may be delayed or inaccurate.</p>
-                <p class="copy">© <span id="year"></span> PlutoScan · plutoscan.com</p>
+                <p class="copy">© <span id="year">2025</span> PlutoScan · plutoscan.com</p>
             </div>
             <div class="foot-cols">
                 <nav class="foot-col" aria-label="Product">
@@ -1024,7 +1024,6 @@
                 document.querySelectorAll('.hero, #enroll, .final').forEach((el) => io.observe(el));
             }
             function init() {
-                $('year').textContent = new Date().getFullYear();
                 setupMobileCta();
                 const nav = $('nav');
                 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
