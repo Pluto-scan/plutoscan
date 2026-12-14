@@ -114,24 +114,49 @@
   }
 
   // Starts a Stripe Checkout session and redirects the browser there.
+  // Signed out = "pay first": no token is sent, Stripe asks for the email, and the
+  // buyer sets a password back on checkout.html. If the server doesn't support that
+  // yet (older createCheckoutSession answers 401), err.guestUnsupported is set so the
+  // page can fall back to creating an account first.
   async function startCheckout() {
-    if (!currentUser) throw new Error('Must be logged in first');
-    const token = await currentUser.getIdToken();
-    const res = await fetch(FUNCTIONS_BASE + '/createCheckoutSession', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + token,
-      },
-    });
+    const headers = { 'Content-Type': 'application/json' };
+    if (currentUser) headers['Authorization'] = 'Bearer ' + (await currentUser.getIdToken());
+    const res = await fetch(FUNCTIONS_BASE + '/createCheckoutSession', { method: 'POST', headers: headers });
     if (!res.ok) {
       // The status (401, 500, ...) is shown on the page so a failed checkout can be traced.
       const err = new Error('Could not start checkout (' + res.status + ')');
       err.status = res.status;
+      if (!currentUser && res.status === 401) err.guestUnsupported = true;
       throw err;
     }
     const data = await res.json();
     window.location.href = data.url;
+  }
+
+  // After a signed-out buyer pays: asks the server to confirm the Stripe session and
+  // returns { httpStatus, status: 'new' | 'existing' | 'pending' | 'expired', email, token }.
+  async function claimGuestPurchase(sessionId) {
+    const res = await fetch(FUNCTIONS_BASE + '/claimGuestPurchase', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: sessionId }),
+    });
+    let body = {};
+    try { body = await res.json(); } catch (e) { /* empty answer */ }
+    body.httpStatus = res.status;
+    return body;
+  }
+
+  // Signs in with the one-time token from claimGuestPurchase.
+  async function signInWithToken(token) {
+    const cred = await auth.signInWithCustomToken(token);
+    return cred.user;
+  }
+
+  // Sets a password on the signed-in account (used right after pay-first).
+  async function setPassword(password) {
+    if (!currentUser) throw new Error('Not signed in');
+    await currentUser.updatePassword(password);
   }
 
   // Fetches protected module content. Returns:
@@ -186,6 +211,9 @@
     loadProgress,
     saveReview,
     startCheckout,
+    claimGuestPurchase,
+    signInWithToken,
+    setPassword,
     fetchModuleContent,
     report,
     getCurrentUser: function () { return currentUser; },

@@ -333,13 +333,14 @@
         .paylogos { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 16px; font-size: 2rem; color: #e9e6ff; opacity: .92; }
         .paylogos .fa-google-pay { font-size: 2.5rem; }
 
+        .payfirst{margin:0 0 12px;font-size:.9rem;color:#cfcbe8;text-align:center}.have-acct{margin:12px 0 0;font-size:.88rem;color:#a9a4cf;text-align:center}.have-acct button{background:none;border:0;color:#c4b5fd;font-weight:650;cursor:pointer;padding:0;font:inherit;text-decoration:underline}
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="plutoscan-auth.js?v=5"></script>
+    <script src="plutoscan-auth.js?v=6"></script>
 </head>
 <body>
     <div id="pageLoader" role="status" aria-live="polite">
@@ -359,9 +360,9 @@
         <div class="steps" aria-label="Checkout progress">
             <span class="step on" id="stepReview"><b>1</b><span>Review</span></span>
             <span class="step-line"></span>
-            <span class="step" id="stepAccount"><b>2</b><span>Account</span></span>
+            <span class="step" id="stepPay"><b>2</b><span>Payment</span></span>
             <span class="step-line"></span>
-            <span class="step" id="stepPay"><b>3</b><span>Payment</span></span>
+            <span class="step" id="stepAccount"><b>3</b><span>Set Password</span></span>
             <span class="step-line"></span>
             <span class="step"><b>4</b><span>Start Learning</span></span>
         </div>
@@ -404,7 +405,21 @@
                             <!-- Step 1: review -->
                             <div id="reviewStep">
                                 <div class="signed-in hidden" id="signedIn"><i class="fas fa-circle-check"></i><span id="signedInEmail"></span><button type="button" id="switchAccount">Switch</button></div>
+                                <p class="payfirst" id="payFirstNote">No account needed yet. Pay first, then set your password on the next screen.</p>
                                 <button type="button" class="btn btn-primary btn-block" id="continueBtn"><i class="fas fa-lock"></i> <span id="continueLabel">Continue to Checkout · $6.99</span></button>
+                                <p class="have-acct" id="haveAccount">Already have an account? <button type="button" id="haveAccountBtn">Log In First</button></p>
+                            </div>
+
+                            <!-- After a signed-out buyer pays: set a password -->
+                            <div class="account hidden" id="claimStep" aria-live="polite">
+                                <h3 id="claimTitle">Finishing your purchase…</h3>
+                                <p class="sub" id="claimSub">This takes a few seconds.</p>
+                                <form id="claimForm" class="hidden" novalidate>
+                                    <div class="field"><label for="claimEmail">Email</label><input type="email" id="claimEmail" autocomplete="username" readonly /></div>
+                                    <div class="field"><label for="claimPassword">Choose a password</label><input type="password" id="claimPassword" autocomplete="new-password" minlength="6" required /></div>
+                                    <div class="auth-msg" id="claimMsg" role="alert"></div>
+                                    <button type="submit" class="btn btn-primary btn-block" id="claimSubmitBtn">Save Password &amp; Start Learning</button>
+                                </form>
                             </div>
 
                             <!-- Step 2: account (only when signed out) -->
@@ -440,9 +455,9 @@
                 <h2 id="afterTitle">About Two Minutes to Your First Lesson</h2>
             </div>
             <ol class="timeline">
-                <li class="reveal"><strong>Create your free account</strong><span>Email or Google. It keeps your purchase and progress safe on every device.</span></li>
-                <li class="reveal" style="--d:.08s"><strong>Pay once on Stripe's secure page</strong><span>Stripe handles your card. PlutoScan never sees or stores your card details.</span></li>
-                <li class="reveal" style="--d:.16s"><strong>Land straight in your course</strong><span>You're brought back to your dashboard automatically, with Lesson 1 ready to start.</span></li>
+                <li class="reveal"><strong>Pay once on Stripe's secure page</strong><span>Stripe handles your card and asks for your email. PlutoScan never sees or stores your card details.</span></li>
+                <li class="reveal" style="--d:.08s"><strong>Choose a password</strong><span>You come back here and pick a password for that email. It keeps your purchase and progress safe on every device.</span></li>
+                <li class="reveal" style="--d:.16s"><strong>Land straight in your course</strong><span>Lesson 1 is ready to start.</span></li>
             </ol>
         </section>
 
@@ -490,7 +505,7 @@
             let authMode = 'signup'; // 'signup' | 'login' | 'reset'
 
             function setStep(n) {
-                ['stepReview', 'stepAccount', 'stepPay'].forEach((id, i) => {
+                ['stepReview', 'stepPay', 'stepAccount'].forEach((id, i) => {
                     $(id).classList.toggle('on', i + 1 === n);
                     $(id).classList.toggle('done', i + 1 < n);
                 });
@@ -544,7 +559,7 @@
             }
 
             async function goToStripe() {
-                setStep(3);
+                setStep(2);
                 showLoader('Redirecting to secure checkout…');
                 await window.plutoscanAuth.report('checkout', { step: 'started' });
                 try {
@@ -553,6 +568,7 @@
                     console.error(err);
                     window.plutoscanAuth.report('checkout', { step: 'failed', reason: err && err.message });
                     hideLoader();
+                    if (err && err.guestUnsupported) { showAccountStep('signup'); return; } // server not updated yet: account first
                     setStep(1);
                     $('continueLabel').textContent = 'Try Again: Continue to Checkout · $6.99';
                     const code = err && err.status ? 'error ' + err.status : 'no answer from the server';
@@ -577,8 +593,60 @@
                 await goToStripe();
             }
 
+            function showAccountStep(mode) {
+                setAuthMode(mode);
+                $('reviewStep').classList.add('hidden');
+                $('claimStep').classList.add('hidden');
+                $('accountStep').classList.remove('hidden');
+                setTimeout(() => $('authEmail').focus(), 50);
+            }
+
+            // ---------- Pay first: back from Stripe without an account ----------
+            function claimText(title, sub) { $('claimTitle').textContent = title; $('claimSub').textContent = sub; }
+            async function finishGuestPurchase(sessionId) {
+                $('reviewStep').classList.add('hidden');
+                $('accountStep').classList.add('hidden');
+                $('claimStep').classList.remove('hidden');
+                document.querySelectorAll('.pr3 .paylogos, .pr3 .fine').forEach((el) => el.classList.add('hidden'));
+                setStep(3);
+                showOffer();
+                setTimeout(() => $('offer').scrollIntoView({ block: 'start' }), 100);
+                let result = null;
+                for (let i = 0; i < 10; i++) {
+                    try { result = await window.plutoscanAuth.claimGuestPurchase(sessionId); } catch (e) { result = null; }
+                    if (!result || result.status !== 'pending') break;
+                    claimText('Payment received. Confirming with Stripe…', 'This can take a few seconds.');
+                    await new Promise((r) => setTimeout(r, 3000));
+                }
+                window.plutoscanAuth.report('checkout', { step: 'returned', reason: result ? String(result.status || result.httpStatus) : 'no answer' });
+                if (result && result.status === 'new' && result.token) {
+                    try { await window.plutoscanAuth.signInWithToken(result.token); } catch (e) { result = null; }
+                }
+                if (result && result.status === 'new') {
+                    claimText('Payment received! Choose your password.', 'Use it with this email to log in on any device.');
+                    $('claimEmail').value = result.email || '';
+                    $('claimForm').classList.remove('hidden');
+                    setTimeout(() => $('claimPassword').focus(), 50);
+                    return;
+                }
+                if (result && result.status === 'existing') {
+                    showAccountStep('login');
+                    $('authEmail').value = result.email || '';
+                    $('authTitle').textContent = 'Payment received! Log in to start.';
+                    $('authSub').textContent = 'This email already has a PlutoScan account. Log in and your course opens.';
+                    return;
+                }
+                if (result && result.status === 'pending') {
+                    claimText('Your payment is still processing.', 'Some payment methods take a little longer. Refresh this page in a few minutes, or email support@plutoscan.com and we\'ll sort it out.');
+                    return;
+                }
+                claimText('We couldn\'t finish setting up your account.', 'Your payment is safe. Email support@plutoscan.com with the email you used at checkout and we\'ll get you in.');
+            }
+
             function renderUser(user, paid) {
                 $('signedIn').classList.toggle('hidden', !user);
+                $('payFirstNote').classList.toggle('hidden', !!user);
+                $('haveAccount').classList.toggle('hidden', !!user);
                 $('signedInEmail').textContent = user ? 'Signed in as ' + (user.email || 'your account') : '';
                 if (paid) {
                     $('continueLabel').textContent = 'You Already Own This: Open Your Course';
@@ -630,6 +698,8 @@
                     return;
                 }
                 let paid = false;
+                const sessionId = params.get('paid') === '1' ? params.get('session_id') : null;
+                if (sessionId) finishGuestPurchase(sessionId);
                 window.plutoscanAuth.onReady(async (user) => {
                     window.plutoscanAuth.report('visit', { referrer: document.referrer });
                     if (user) { paid = await window.plutoscanAuth.isPaid(); }
@@ -639,12 +709,28 @@
                 $('continueBtn').addEventListener('click', async () => {
                     const user = window.plutoscanAuth.getCurrentUser();
                     if (user && paid) { showLoader('Opening your course…'); window.location.href = 'plutoscan-modules.html'; return; }
-                    if (user) { await goToStripe(); return; }
-                    setStep(2);
-                    $('reviewStep').classList.add('hidden');
-                    $('accountStep').classList.remove('hidden');
-                    setTimeout(() => $('authEmail').focus(), 50);
+                    await goToStripe(); // signed out = pay first
                 });
+                $('haveAccountBtn').addEventListener('click', () => showAccountStep('login'));
+
+                $('claimForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const pw = $('claimPassword').value;
+                    const msg = $('claimMsg');
+                    msg.textContent = ''; msg.className = 'auth-msg';
+                    if (pw.length < 6) { msg.textContent = 'Use a password with at least 6 characters.'; msg.className = 'auth-msg error'; return; }
+                    const btn = $('claimSubmitBtn');
+                    btn.disabled = true;
+                    try {
+                        await window.plutoscanAuth.setPassword(pw);
+                        showLoader('Opening your course…');
+                        window.location.href = 'plutoscan-modules.html?purchase=success';
+                    } catch (err) {
+                        msg.textContent = friendlyAuthError(err); msg.className = 'auth-msg error';
+                        btn.disabled = false;
+                    }
+                });
+
                 $('switchAccount').addEventListener('click', async () => {
                     await window.plutoscanAuth.logOut();
                     paid = false;
