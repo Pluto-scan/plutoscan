@@ -168,7 +168,7 @@
     if (!currentUser) return 'unauthorized';
     try {
       const token = await currentUser.getIdToken();
-      const res = await fetch(FUNCTIONS_BASE + '/getModuleContent', {
+      const res = await fetch(FUNCTIONS_BASE + '/getModuleContent' + (document.documentElement.lang === 'hi' ? '?lang=hi' : ''), {
         method: 'GET',
         headers: { 'Authorization': 'Bearer ' + token },
       });

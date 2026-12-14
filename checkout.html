@@ -334,13 +334,14 @@
         .paylogos .fa-google-pay { font-size: 2.5rem; }
 
         .payfirst{margin:0 0 12px;font-size:.9rem;color:#cfcbe8;text-align:center}.have-acct{margin:12px 0 0;font-size:.88rem;color:#a9a4cf;text-align:center}.have-acct button{background:none;border:0;color:#c4b5fd;font-weight:650;cursor:pointer;padding:0;font:inherit;text-decoration:underline}
-    </style>
+    .lsw{display:inline-flex;flex:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden;font:600 .78rem "Noto Sans Devanagari",Inter,sans-serif;margin-right:6px}.lsw a{padding:5px 9px;color:#cfcbe8;text-decoration:none;line-height:1.2}.lsw a.on{background:rgba(126,224,168,.18);color:#7ee0a8}@media(max-width:480px){.lsw{margin-right:0}.lsw a{padding:4px 7px;font-size:.74rem}.lsw a.on{display:none}.nav-inner{gap:6px!important}.nav-actions{gap:2px!important}.nav-actions .link-btn{padding:8px 5px!important}.nav-actions .btn-sm,#navCta{padding:8px 10px!important;font-size:.8rem!important}.brand{font-size:1.12rem!important}}@media(max-width:360px){.brand{font-size:0!important;gap:0!important}}</style>
 
     <!-- Firebase (Auth + Realtime Database) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="plutoscan-auth.js?v=6"></script>
+    <script src="plutoscan-auth.js?v=7"></script>
+<script>(function(){try{if(localStorage.getItem('ps-lang')==='hi'&&location.search)location.replace('hi/checkout.html'+location.search+location.hash);}catch(e){}})();</script>
 </head>
 <body>
     <div id="pageLoader" role="status" aria-live="polite">
@@ -352,7 +353,7 @@
         <div class="container nav-inner">
             <a href="index.html" class="brand" aria-label="PlutoScan home"><span class="brand-mark" aria-hidden="true"></span>PlutoScan</a>
             <span class="secure-badge"><i class="fas fa-lock"></i> Secure checkout</span>
-            <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>&nbsp; Back</span></a>
+            <span class="lsw" role="group" aria-label="Language / भाषा"><a href="checkout.html" lang="en" hreflang="en" data-lang="en" class="on" aria-current="true">EN</a><a href="hi/checkout.html" lang="hi" hreflang="hi" data-lang="hi">हिंदी</a></span><a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>&nbsp; Back</span></a>
         </div>
     </header>
 
@@ -793,5 +794,6 @@
         })();
     </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a38aa0cdfb54f1db217774099394284"}'></script><!-- End Cloudflare Web Analytics -->
+<script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lsw a');if(a)try{localStorage.setItem('ps-lang',a.getAttribute('data-lang'))}catch(_){}});})();</script>
 </body>
 </html>

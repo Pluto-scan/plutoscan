@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <script>(function(){try{if(localStorage.getItem('ps-lang')==='hi')location.replace('hi/plutoscan-modules.html'+location.search+location.hash);}catch(e){}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Course — PlutoScan</title>
     <meta name="robots" content="noindex" />
@@ -477,13 +478,13 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
-    </style>
+    .lsw{display:inline-flex;flex:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden;font:600 .78rem "Noto Sans Devanagari",Inter,sans-serif;align-self:center}.lsw a{padding:5px 9px;color:#cfcbe8;text-decoration:none;line-height:1.2}.lsw a.on{background:rgba(126,224,168,.18);color:#7ee0a8}@media(max-width:640px){.lsw a{padding:4px 7px;font-size:.74rem}.lsw a.on{display:none}}</style>
 
     <!-- Firebase (Auth + Realtime Database) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="plutoscan-auth.js?v=6"></script>
+    <script src="plutoscan-auth.js?v=7"></script>
 </head>
 <body class="locked">
 
@@ -500,7 +501,7 @@
                 <div class="bar"><span id="topBar"></span></div>
                 <span><strong id="topCount">0</strong>/<span id="topTotal">18</span></span>
             </div>
-            <div class="top-actions">
+            <div class="top-actions"><span class="lsw" role="group" aria-label="Language / भाषा"><a href="plutoscan-modules.html" lang="en" hreflang="en" data-lang="en" class="on" aria-current="true">EN</a><a href="hi/plutoscan-modules.html" lang="hi" hreflang="hi" data-lang="hi">हिंदी</a></span>
                 <button type="button" class="btn btn-ghost btn-sm" id="glossaryBtn" title="Glossary"><i class="fas fa-book-open"></i><span>Glossary</span></button>
                 <button type="button" class="btn btn-ghost btn-sm" id="scannerBtn" title="Research Scanner"><i class="fas fa-satellite-dish"></i><span>Scanner</span></button>
                 <div class="user-menu">
@@ -2176,5 +2177,6 @@
         })();
     </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a38aa0cdfb54f1db217774099394284"}'></script><!-- End Cloudflare Web Analytics -->
+<script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lsw a');if(a)try{localStorage.setItem('ps-lang',a.getAttribute('data-lang'))}catch(_){}});})();</script>
 </body>
 </html>
