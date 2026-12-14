@@ -1,15 +1,21 @@
 {
+  "id": "/plutoscan-modules.html",
   "name": "PlutoScan",
   "short_name": "PlutoScan",
-  "description": "Learn crypto without getting wrecked: 18 plain-English lessons and a live 12-point Research Scanner.",
-  "start_url": "/plutoscan-modules.html",
+  "description": "The PlutoScan course and Research Scanner: 18 plain-English lessons and a live 12-point coin research checklist.",
+  "start_url": "/plutoscan-modules.html?app=1",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b0b16",
   "theme_color": "#0b0b16",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Course", "url": "/plutoscan-modules.html?app=1", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Scanner", "url": "/plutoscan-modules.html?app=1#scanner", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
