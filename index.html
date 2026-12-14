@@ -6,6 +6,9 @@
     <title>PlutoScan: Learn Crypto From Zero, All in One Place</title>
     <meta name="description" content="PlutoScan is the beginner crypto course with everything in one place: 18 short video lessons, written guides, quizzes and the Research Scanner. $6.99 once. Not financial advice." />
     <link rel="canonical" href="https://plutoscan.com/" />
+    <link rel="alternate" hreflang="en" href="https://plutoscan.com/" />
+    <link rel="alternate" hreflang="hi" href="https://plutoscan.com/hi/" />
+    <link rel="alternate" hreflang="x-default" href="https://plutoscan.com/" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png" />
@@ -637,7 +640,7 @@
 .pvd-head,.pvd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}.pvd-head button{background:none;border:0;color:#cfcbe8;font-size:1.8rem;line-height:1;cursor:pointer}
 .pvd-foot span{font-size:.82rem;color:#a9a4cf}.pvd-foot .btn{padding:10px 16px;font-size:.92rem}
 @media (max-width:560px){.pvd-foot{flex-direction:column;align-items:stretch;text-align:center}}
-</style>
+.lsw{display:inline-flex;flex:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden;font:600 .78rem "Noto Sans Devanagari",Inter,sans-serif;margin-right:6px}.lsw a{padding:5px 9px;color:#cfcbe8;text-decoration:none;line-height:1.2}.lsw a.on{background:rgba(126,224,168,.18);color:#7ee0a8}@media(max-width:480px){.lsw{margin-right:0}.lsw a{padding:4px 7px;font-size:.74rem}.lsw a.on{display:none}.nav-inner{gap:6px!important}.nav-actions{gap:2px!important}.nav-actions .link-btn{padding:8px 5px!important}.nav-actions .btn-sm,#navCta{padding:8px 10px!important;font-size:.8rem!important}.brand{font-size:1.12rem!important}}@media(max-width:360px){.brand{font-size:0!important;gap:0!important}}</style>
 
     <!-- Firebase (Auth + Realtime Database) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -655,7 +658,7 @@
     <header class="nav" id="nav">
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="PlutoScan home"><span class="brand-mark" aria-hidden="true"></span>PlutoScan</a>
-            <div class="nav-actions">
+            <div class="nav-actions"><span class="lsw" role="group" aria-label="Language / भाषा"><a href="index.html" lang="en" hreflang="en" data-lang="en" class="on" aria-current="true">EN</a><a href="hi/index.html" lang="hi" hreflang="hi" data-lang="hi">हिंदी</a></span>
                 <span class="nav-user hidden" id="navUser"></span>
                 <button type="button" class="link-btn" id="navLogin">Log In</button>
                 <button type="button" class="link-btn hidden" id="navLogout">Log Out</button>
@@ -1258,5 +1261,6 @@
     })();
     </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a38aa0cdfb54f1db217774099394284"}'></script><!-- End Cloudflare Web Analytics -->
+<script>(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lsw a');if(a)try{localStorage.setItem('ps-lang',a.getAttribute('data-lang'))}catch(_){}});})();</script>
 </body>
 </html>
