@@ -649,7 +649,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="../plutoscan-auth.js?v=6"></script>
+    <script src="../plutoscan-auth.js?v=7"></script>
 </head>
 <body>
     <div id="pageLoader" role="status" aria-live="polite">
@@ -1082,7 +1082,7 @@
 
             function goToCourse() {
                 showPageLoader('आपका कोर्स खुल रहा है…');
-                window.location.href = '../plutoscan-modules.html';
+                window.location.href = 'plutoscan-modules.html';
             }
 
             // Buyers review the order on checkout.html before going to Stripe.
@@ -1161,7 +1161,7 @@
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('purchase') === 'cancelled') showNotice('info', 'चेकआउट रद्द हो गया और आपसे कोई पैसा नहीं लिया गया। जब तैयार हों, फिर से शुरू कर सकते हैं।');
                 if (params.get('purchase') === 'required') showNotice('info', 'आपके अकाउंट में अभी कोर्स का एक्सेस नहीं है। हर पाठ पाने के लिए नीचे पूरा एक्सेस लें।');
-                if (params.get('purchase') === 'pending') showNotice('info', 'हम अभी Stripe से आपके भुगतान की पुष्टि कर रहे हैं। इसमें आम तौर पर कुछ सेकंड लगते हैं। <a href="../plutoscan-modules.html?purchase=success">अपना कोर्स फिर से खोलकर देखें</a>।');
+                if (params.get('purchase') === 'pending') showNotice('info', 'हम अभी Stripe से आपके भुगतान की पुष्टि कर रहे हैं। इसमें आम तौर पर कुछ सेकंड लगते हैं। <a href="plutoscan-modules.html?purchase=success">अपना कोर्स फिर से खोलकर देखें</a>।');
                 if (params.get('error') === 'content_load_failed') showNotice('warn', 'अभी आपका कोर्स लोड नहीं हो सका। कृपया पेज रिफ़्रेश करें, या एक मिनट बाद फिर कोशिश करें।');
                 if (params.toString()) history.replaceState(null, '', window.location.pathname + window.location.hash);
 

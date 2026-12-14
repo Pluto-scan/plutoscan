@@ -72,7 +72,7 @@ def leftovers(src):
 def fix_paths(s):
     def f(m):
         attr, q, url = m.group(1), m.group(2), m.group(3)
-        if re.match(r'(#|https?:|mailto:|/|data:|\.\./|javascript:)', url) or url in ('index.html', 'checkout.html') or url.startswith(('index.html', 'checkout.html')):
+        if re.match(r'(#|https?:|mailto:|/|data:|\.\./|javascript:)', url) or url.startswith(('index.html', 'checkout.html', 'plutoscan-modules.html')):
             return m.group(0)
         return f'{attr}={q}../{url}{q}'
     s = re.sub(r'\b(href|src|poster|data-src)=(["\'])([^"\']*)\2', f, s)
@@ -261,9 +261,8 @@ INDEX_JS = AUTH_JS + [
     ("'Checkout was cancelled and you haven\\'t been charged. You can start again whenever you\\'re ready.'", "'चेकआउट रद्द हो गया और आपसे कोई पैसा नहीं लिया गया। जब तैयार हों, फिर से शुरू कर सकते हैं।'"),
     ("'Your account doesn\\'t have course access yet. Unlock full access below to get every lesson.'", "'आपके अकाउंट में अभी कोर्स का एक्सेस नहीं है। हर पाठ पाने के लिए नीचे पूरा एक्सेस लें।'"),
     ("'We\\'re still confirming your payment with Stripe. This usually takes a few seconds. <a href=\"plutoscan-modules.html?purchase=success\">Try opening your course again</a>.'",
-     "'हम अभी Stripe से आपके भुगतान की पुष्टि कर रहे हैं। इसमें आम तौर पर कुछ सेकंड लगते हैं। <a href=\"../plutoscan-modules.html?purchase=success\">अपना कोर्स फिर से खोलकर देखें</a>।'"),
+     "'हम अभी Stripe से आपके भुगतान की पुष्टि कर रहे हैं। इसमें आम तौर पर कुछ सेकंड लगते हैं। <a href=\"plutoscan-modules.html?purchase=success\">अपना कोर्स फिर से खोलकर देखें</a>।'"),
     ("'We couldn\\'t load your course just now. Please refresh, or try again in a minute.'", "'अभी आपका कोर्स लोड नहीं हो सका। कृपया पेज रिफ़्रेश करें, या एक मिनट बाद फिर कोशिश करें।'"),
-    ("window.location.href = 'plutoscan-modules.html'", "window.location.href = '../plutoscan-modules.html'"),
     ("ptxt.textContent='Waiting for a coin…'", "ptxt.textContent='कॉइन का इंतज़ार…'"),
     ("cnt.textContent='0 of 12 checked'", "cnt.textContent='12 में से 0 जाँचें'"),
     ("q.textContent='Example Coin'", "q.textContent='उदाहरण कॉइन'"),
