@@ -620,13 +620,30 @@
 .cmicro{display:block!important;text-align:center}.cmicro svg{display:inline-block;vertical-align:-2px;margin-right:6px}
 /* Question above the hero headline (terminal line) */
 .hq2{margin:22px 0 -4px;font:700 1rem/1.4 "JetBrains Mono",monospace;color:#7ee0a8}.hq2 b{color:#22c55e}
+/* ===== Conversion fixes (2026-12-14) ===== */
+.rf{display:flex;gap:10px;align-items:center;margin:14px auto 0;max-width:440px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#e6e3fb;text-decoration:none!important;text-align:left}
+.rf:hover{border-color:rgba(126,224,168,.45)}.rf svg{width:22px;height:22px;color:#7ee0a8;flex:none}.rf b{display:block;font-size:.95rem;color:#fff}.rf small{display:block;color:#a9a4cf;font-size:.8rem;line-height:1.35}
+.vr .rf{margin-top:12px}
+.pv{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#c4b5fd;font:650 .98rem Inter,sans-serif;cursor:pointer;padding:6px 10px;border-radius:10px}.pv:hover{color:#ddd6fe;text-decoration:underline}
+.pv svg{width:14px;height:14px;background:rgba(167,139,250,.22);border-radius:50%;padding:5px;box-sizing:content-box;flex:none}
+.fs{display:flex;gap:12px;align-items:center;max-width:440px;margin:22px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);text-align:left}
+.fs img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}.fs p{margin:0;font-size:.9rem;line-height:1.4;color:#e6e3fb;font-style:italic}.fs small{display:block;font-style:normal;color:#a9a4cf;font-size:.76rem;margin-top:4px}.fs a{color:#c4b5fd}
+.fit{padding:56px 0 8px}.fit .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.fit .fg>div{padding:20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.fit h3{font-size:1.05rem;margin:0 0 12px;color:#fff}.fit ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.fit li{display:flex;gap:10px;align-items:flex-start;color:#e6e3fb;font-size:.98rem;line-height:1.4}
+.fit li svg{width:18px;height:18px;flex:none;margin-top:2px}.fit .yes svg{color:#22c55e}.fit .no svg{color:#f87171}
+@media (max-width:640px){.fit .fg{grid-template-columns:1fr}.fs{max-width:100%}}
+.pvd{width:min(920px,94vw);padding:0;border:1px solid rgba(167,139,250,.4);border-radius:16px;background:#0f0c26;color:#eeeaff}
+.pvd::backdrop{background:rgba(5,4,15,.8)}.pvd video{display:block;width:100%;background:#000;aspect-ratio:16/9}
+.pvd-head,.pvd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}.pvd-head button{background:none;border:0;color:#cfcbe8;font-size:1.8rem;line-height:1;cursor:pointer}
+.pvd-foot span{font-size:.82rem;color:#a9a4cf}.pvd-foot .btn{padding:10px 16px;font-size:.92rem}
+@media (max-width:560px){.pvd-foot{flex-direction:column;align-items:stretch;text-align:center}}
 </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="plutoscan-auth.js?v=5"></script>
+    <script src="plutoscan-auth.js?v=6"></script>
 </head>
 <body>
     <div id="pageLoader" role="status" aria-live="polite">
@@ -660,11 +677,11 @@
                     <h1>Everything You Need to Learn Crypto. <span>All in One Place.</span></h1>
                     <p class="hero-sub">The Full Course That Takes You from Total Beginner to <span class="u3">Confident in Crypto</span>. No Experience Needed.</p><div class="duo"><a href="#lessons"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></i><span><b>Full Course</b><small>18 Lessons, Step by Step</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><em>+</em><a class="ft" href="#scanner"><i class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i><span><b>PlutoScan Research Scanner</b><small>Research Any Coin, Fast</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
                     <div class="hbuy"><div class="buy-row">
-                        <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+                        <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button><button type="button" class="pv" id="previewBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch a Free Lesson: Common Scams to Avoid</button>
                         <span class="hp2"><small>Full Access</small><b>$6.99</b><em>No Subscription · Pay Once</em></span>
                     </div>
-                    <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
-                    <div class="nums"><span>18 Lessons</span><span>18 Videos</span></div></div>
+                    <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div><a class="rf" href="refunds.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>14-Day Refund Policy</b><small>Changed your mind early? Get your $6.99 back. See terms.</small></span></a>
+                    <div class="nums"><span>18 Lessons</span><span>18 Videos</span></div></div><div class="fs"><img src="icons/founder.jpg" alt="Justin, Founder of PlutoScan" width="44" height="44"><p>“I built PlutoScan to give regular people a quick, honest look at crypto. No hype, no buy signals.”<small>Justin, Founder · <a href="mailto:support@plutoscan.com">support@plutoscan.com</a></small></p></div>
                 </div>
                 <!-- Drawing of the course on a phone (phase names only; no lesson titles on the public site). -->
                 <div class="dw">
@@ -691,6 +708,7 @@
         </section>
 
         <!-- ===== INCLUDED ===== -->
+        <section class="fit" id="fit" aria-labelledby="fitTitle"><div class="container"><span class="eb">Is This for You?</span><h2 class="sec-h" id="fitTitle">Made for Beginners.</h2><div class="fg"><div class="yes"><h3>A Great Fit If You…</h3><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Are brand new to crypto</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Want to learn in the right order, step by step</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Want to research a coin before you buy it</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Prefer short videos in plain English</li></ul></div><div class="no"><h3>Not for You If You Want…</h3><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Buy or sell signals</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Get-rich-quick promises</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Advanced trading strategies</li></ul></div></div></div></section>
         <section class="inc" id="included">
             <div class="container">
                 <span class="eb">What's Inside</span><h2 class="sec-h">One Course. Everything Included.</h2>
@@ -777,7 +795,7 @@
                         <span class="per">One Low Price. Everything Included.</span>
                         <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
                         <p class="fine">No Subscription. Nothing Else to Buy.</p>
-                        <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure Checkout by Stripe</div>
+                        <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure Checkout by Stripe</div><a class="rf" href="refunds.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>14-Day Refund Policy</b><small>Changed your mind early? Get your $6.99 back. See terms.</small></span></a>
                     </div>
                 </div>
             </div>
@@ -1215,5 +1233,29 @@
   }
 })();
 </script>
+<dialog class="pvd" id="previewDialog" aria-labelledby="previewTitle">
+        <div class="pvd-head"><strong id="previewTitle">Free Lesson: Common Scams to Avoid</strong><button type="button" id="previewClose" aria-label="Close">&times;</button></div>
+        <video id="previewVideo" controls playsinline preload="none" poster="videos/free-preview-lesson-10.jpg"><source data-src="videos/free-preview-lesson-10.mp4" type="video/mp4"></video>
+        <div class="pvd-foot"><span>Lesson 10 of 18 · Education only, not financial advice.</span><button type="button" class="btn btn-primary js-buy" id="previewBuy">Get Full Access · $6.99</button></div>
+    </dialog>
+    <script>
+    (function () {
+        var d = document.getElementById('previewDialog'), v = document.getElementById('previewVideo');
+        var openBtn = document.getElementById('previewBtn');
+        if (!d || !openBtn || typeof d.showModal !== 'function') { if (openBtn) openBtn.onclick = function () { window.location.href = 'videos/free-preview-lesson-10.mp4'; }; return; }
+        openBtn.addEventListener('click', function () {
+            var src = v.querySelector('source');
+            if (src && !src.src) { src.src = src.getAttribute('data-src'); v.load(); }
+            d.showModal();
+            var p = v.play(); if (p && p.catch) p.catch(function () {});
+            if (window.plutoscanAuth) window.plutoscanAuth.report('visit', { referrer: 'free-preview' });
+        });
+        function close() { v.pause(); d.close(); }
+        document.getElementById('previewClose').addEventListener('click', close);
+        d.addEventListener('click', function (e) { if (e.target === d) close(); });
+        d.addEventListener('close', function () { v.pause(); });
+        document.getElementById('previewBuy').addEventListener('click', function () { v.pause(); });
+    })();
+    </script>
 </body>
 </html>
