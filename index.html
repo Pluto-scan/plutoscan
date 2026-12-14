@@ -590,6 +590,29 @@
 .duo{flex-direction:column;align-items:stretch;width:440px;max-width:100%}@media (max-width:640px){.duo{width:100%}}.duo>a{width:100%}.duo em{display:none}
 .duo>a{text-decoration:none!important;color:inherit;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}.duo>a:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(124,92,255,.8)!important}.duo>a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}.duo>a>span{flex:1}.duo .go{width:20px;height:20px;color:#93c5fd;flex:none;opacity:.85}
 .duo>.ft{padding:10px 16px 10px 10px}.duo .ft i{width:40px!important;height:40px!important;box-shadow:0 0 18px -2px rgba(96,165,250,.8)}.duo .ft i svg{width:22px;height:22px}.duo .ft b{font-family:"Space Grotesk",sans-serif;font-size:1.2rem!important;font-weight:700!important;letter-spacing:-.01em;color:#eef2ff!important;text-shadow:0 0 14px rgba(96,165,250,.55),0 0 28px rgba(167,139,250,.35)}@media (max-width:420px){.duo .ft b{font-size:1.06rem!important}.duo>a{gap:9px!important}.duo .go{width:18px;height:18px}}
+
+/* ===== CALMER LOOK: same content, less shouting ===== */
+/* 1. buttons: smaller glow, no shine */
+.btn-primary{box-shadow:0 6px 16px -10px rgba(255,180,50,.55)!important}
+.btn-primary::after{display:none!important}
+/* 2. hero price box: no glow, thinner border, a bit smaller */
+.hp2{box-shadow:none!important;border:1px solid rgba(126,224,168,.35)!important;background:rgba(34,197,94,.06)!important;padding:10px 26px 12px!important}
+.hp2 b{font-size:2.5rem!important;text-shadow:none!important}
+.hp2 small{color:#9fd9b8!important}
+/* 3. top badge and cards: no glow */
+.pill2{box-shadow:none!important}
+.duo>a{box-shadow:none!important}
+.duo .ft i{box-shadow:none!important}
+.duo .ft b{text-shadow:0 0 12px rgba(96,165,250,.3)!important}
+/* 4. value card: quieter price */
+.vcard{box-shadow:0 30px 60px -45px rgba(0,0,0,.8)!important;border-color:rgba(255,255,255,.12)!important}
+.vr .big{text-shadow:none!important;font-size:clamp(3.4rem,6.5vw,4.4rem)!important}
+.vr .per{background:none!important;border:0!important;padding:0!important;color:#cfcbe8!important;font-weight:550!important}
+.gprice{text-shadow:none!important}
+/* 5. closing lock line: icon sits with the text */
+.cmicro{display:block!important;text-align:center}.cmicro svg{display:inline-block;vertical-align:-2px;margin-right:6px}
+/* Question above the hero headline (terminal line) */
+.hq2{margin:22px 0 -4px;font:700 1rem/1.4 "JetBrains Mono",monospace;color:#7ee0a8}.hq2 b{color:#22c55e}
 </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -626,11 +649,12 @@
             <div class="container hero-grid">
                 <div>
                     <span class="pill2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></i><span><small>The All-in-One</small><b>Crypto Course for Beginners</b></span></span>
+                    <p class="hq2"><b>&gt;</b> Want to Learn Crypto but Don’t Know Where to Start?</p>
                     <h1>Everything You Need to Learn Crypto. <span>All in One Place.</span></h1>
                     <p class="hero-sub">The Full Course That Takes You from Total Beginner to <span class="u3">Confident in Crypto</span>. No Experience Needed.</p><div class="duo"><a href="#lessons"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></i><span><b>Full Course</b><small>18 Lessons, Step by Step</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><em>+</em><a class="ft" href="#scanner"><i class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i><span><b>PlutoScan Research Scanner</b><small>Research Any Coin, Fast</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
                     <div class="hbuy"><div class="buy-row">
                         <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
-                        <span class="hp2"><small>Full Access · Only</small><b>$6.99</b><em>No Subscription · Pay Once</em></span>
+                        <span class="hp2"><small>Full Access</small><b>$6.99</b><em>No Subscription · Pay Once</em></span>
                     </div>
                     <div class="micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
                     <div class="nums"><span>18 Lessons</span><span>18 Videos</span></div></div>
@@ -692,7 +716,6 @@
    <div class="feat"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span>Live Market Data</div>
    <div class="feat"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>One Clear Score</div>
   </div>
-  <div class="scta"><button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label">Unlock All 12 Checks</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button><span class="gprice">$6.99</span></div>
   <p class="sfine">Example scan with example data. A research aid, never a buy or sell signal. Market data from CoinGecko can be delayed.</p>
  </div>
  <div class="stage" id="scanStage" data-nosnippet><div class="badge b1"><i>✓</i>Live Data Loaded</div><div class="badge b2"><i>★</i>12 of 12 Checked</div>
@@ -736,7 +759,7 @@
             <div class="container">
                 <div class="vcard">
                     <div class="vl">
-                        <span class="tag">Exceptional Value</span>
+                        <span class="tag">What You Get</span>
                         <h2>A Complete Crypto Education.</h2>
                         <p>Full Course and PlutoScan Research Scanner.</p>
                         <ul><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>18 Video Lessons, from Zero to Confident</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Written Guides for Every Lesson</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Quizzes with an Explanation for Every Answer</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Glossary of 120+ Crypto Terms</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>PlutoScan Research Scanner and Watchlist</li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Lifetime Access, Including All Future Updates</li></ul>
@@ -771,7 +794,7 @@
             <div class="container">
                 <div class="cbox">
                     <h2>The Only Place You Need to <span class="gold">Learn Crypto.</span></h2>
-                    <p>Everything You Need to Know, All in One Place, for Just <b class="gprice">$6.99</b>.</p>
+                    <p>Everything You Need to Know, All in One Place, for <b class="gprice">$6.99</b>.</p>
                     <button type="button" class="btn btn-primary btn-lg js-buy"><span class="js-cta-label kc"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>Get Full Access</span> <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
                     <div class="micro cmicro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>One-Time Payment · Lifetime Access · Secure Checkout by Stripe</div>
                 </div>
