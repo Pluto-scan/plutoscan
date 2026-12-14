@@ -2,7 +2,7 @@
 # Builds hi/plutoscan-modules.html (Hindi course page) from the English plutoscan-modules.html.
 # Lesson text, quizzes, titles and videos come from the server (getModuleContent?lang=hi);
 # this file translates the page itself: menus, buttons, phases, glossary and the Research Scanner.
-# Run from the repo root on a CLEAN English page: python3 tools/build-hindi-course.py
+# Run from the repo root after any change to plutoscan-modules.html: python3 tools/build-hindi-course.py
 import importlib.util, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location('bh', os.path.join(HERE, 'build-hindi.py')); bh = importlib.util.module_from_spec(sp); sp.loader.exec_module(bh)
@@ -25,8 +25,12 @@ T = {
     'Unlocked. Score any coin against the 12-point framework using live data.': 'खुला है। लाइव डेटा से किसी भी कॉइन को 12 जाँचों वाले फ़्रेमवर्क पर परखें।',
     'Locked': 'लॉक', 'Lesson 1': 'पाठ 1', 'Tap for sound': 'आवाज़ के लिए टैप करें', 'By the end:': 'पाठ के अंत तक:',
     'Previous': 'पिछला', 'Next lesson': 'अगला पाठ', 'To complete this lesson': 'यह पाठ पूरा करने के लिए', 'Key terms': 'मुख्य शब्द',
-    'Mission Control': 'मिशन कंट्रोल', '&nbsp;Find a coin': '&nbsp;कॉइन ढूँढें', 'Coin to analyse': 'जाँचने के लिए कॉइन',
-    'Auto-Fill from Live Data': 'लाइव डेटा से ऑटो-फ़िल',
+    '&nbsp;Find a coin': '&nbsp;कॉइन ढूँढें', 'Coin to analyse': 'जाँचने के लिए कॉइन',
+    'Research Scanner': 'रिसर्च स्कैनर', 'Live': 'लाइव', '12 Research Checks': '12 रिसर्च जाँचें',
+    'Install PlutoScan': 'PlutoScan इंस्टॉल करें', 'Get the Course and the Scanner as an app on your home screen.': 'कोर्स और स्कैनर को अपनी होम स्क्रीन पर ऐप की तरह पाएँ।',
+    'Not Now': 'अभी नहीं', 'Install App': 'ऐप इंस्टॉल करें', 'Add PlutoScan to your home screen in three taps.': 'तीन टैप में PlutoScan को अपनी होम स्क्रीन पर जोड़ें।',
+    'Tap the Share button in your browser.': 'अपने ब्राउज़र में शेयर बटन पर टैप करें।', 'Choose Add to Home Screen.': '"होम स्क्रीन में जोड़ें" (Add to Home Screen) चुनें।',
+    'Tap Add.': '"जोड़ें" (Add) पर टैप करें।', 'Got It': 'समझ गया', 'Course': 'कोर्स',
     'No live data? Add a project by name and score it manually': 'लाइव डेटा नहीं है? प्रोजेक्ट का नाम जोड़ें और ख़ुद स्कोर करें',
     'Add': 'जोड़ें', 'readiness': 'तैयारी', 'Select a coin': 'एक कॉइन चुनें', '0 of 14 weighted points': '14 में से 0 वज़न वाले अंक',
     'Copy summary': 'सारांश कॉपी करें', 'Reset': 'रीसेट', 'Your answers save automatically on this device.': 'आपके जवाब इस डिवाइस पर अपने-आप सेव होते हैं।',
@@ -52,7 +56,7 @@ A = {
     'Open live coin data': 'लाइव कॉइन डेटा खोलें', 'Rating': 'रेटिंग', '1 star': '1 स्टार', '2 stars': '2 स्टार', '3 stars': '3 स्टार',
     '4 stars': '4 स्टार', '5 stars': '5 स्टार',
     'What helped most? Would you recommend PlutoScan to a beginner?': 'सबसे ज़्यादा किस चीज़ से मदद मिली? क्या आप किसी शुरुआती को PlutoScan की सलाह देंगे?',
-    'First name (optional)': 'पहला नाम (वैकल्पिक)',
+    'First name (optional)': 'पहला नाम (वैकल्पिक)', 'Find a coin': 'कॉइन ढूँढें', 'PlutoScan app': 'PlutoScan ऐप',
 }
 
 PHASES_HI = [
@@ -191,12 +195,9 @@ JS = PHASES_HI + [
     ("'Pick one from your watchlist above.' : 'Your watchlist is empty. Find a coin first, then come back.'", "'ऊपर अपनी वॉचलिस्ट से एक चुनें।' : 'आपकी वॉचलिस्ट ख़ाली है। पहले कोई कॉइन ढूँढें, फिर वापस आएँ।'"),
     ("<i class=\"fas fa-magnifying-glass\"></i> Find a coin</button></div>`", "<i class=\"fas fa-magnifying-glass\"></i> कॉइन ढूँढें</button></div>`"),
     ("isCustom ? 'Manual projects have no live data' : ''", "isCustom ? 'मैन्युअल प्रोजेक्ट का कोई लाइव डेटा नहीं होता' : ''"),
-    ("'good' : 'warn'}\">Live data: ${esc(dv[0])}</div>`", "'good' : 'warn'}\">लाइव डेटा: ${esc(dv[0])}</div>`"),
-    ("'<div class=\"q-data muted\">Needs your judgment</div>'", "'<div class=\"q-data muted\">आपकी समझ चाहिए</div>'"),
-    ("${c.auto ? 'Auto' : 'Manual'}</span>", "${c.auto ? 'ऑटो' : 'मैन्युअल'}</span>"),
     ("aria-label=\"Why this matters\"", "aria-label=\"यह क्यों मायने रखता है\""),
     ("<b>Why it matters:</b> ${esc(c.help)} <span class=\"muted\">(Lesson ${c.lesson})</span>", "<b>यह क्यों मायने रखता है:</b> ${esc(c.help)} <span class=\"muted\">(पाठ ${c.lesson})</span>"),
-    ("×${p.weight} weight</span>", "×${p.weight} वज़न</span>"),
+    ("toast('✅ PlutoScan is on your home screen.')", "toast('✅ PlutoScan आपकी होम स्क्रीन पर है।')"),
     ("<i class=\"fas fa-globe\"></i> Website</a>`", "<i class=\"fas fa-globe\"></i> वेबसाइट</a>`"),
     ("<i class=\"fas fa-cube\"></i> Explorer</a>`", "<i class=\"fas fa-cube\"></i> एक्सप्लोरर</a>`"),
     ("<i class=\"fab fa-github\"></i> Code</a>`", "<i class=\"fab fa-github\"></i> कोड</a>`"),
@@ -216,8 +217,6 @@ JS = PHASES_HI + [
     ("<h5>🔵 Community &amp; momentum</h5>", "<h5>🔵 कम्युनिटी और रफ़्तार</h5>"),
     ("toast('Select a coin from your watchlist first.')", "toast('पहले अपनी वॉचलिस्ट से एक कॉइन चुनें।')"),
     ("toast('Manual projects have no live data. Tick the checks you can verify.')", "toast('मैन्युअल प्रोजेक्ट का कोई लाइव डेटा नहीं होता। जो जाँचें आप पक्की कर सकें, उन्हें टिक करें।')"),
-    ("<i class=\"fas fa-spinner fa-spin\"></i> Analysing live data…'", "<i class=\"fas fa-spinner fa-spin\"></i> लाइव डेटा जाँचा जा रहा है…'"),
-    ("btn.innerHTML = '<i class=\"fas fa-bolt\"></i> Auto-Fill from Live Data';", "btn.innerHTML = '<i class=\"fas fa-bolt\"></i> लाइव डेटा से ऑटो-फ़िल';"),
     ("'⏳ The data service is busy. Wait a minute and try again.'", "'⏳ डेटा सेवा अभी व्यस्त है। एक मिनट रुककर फिर कोशिश करें।'"),
     ("'❌ Couldn\\'t load live data for this coin.'", "'❌ इस कॉइन का लाइव डेटा नहीं आ सका।'"),
     ("`⚡ ${auto.length}/${autoTotal} data checks passed. Now judge the 3 manual checks.`", "`⚡ ${autoTotal} में से ${auto.length} डेटा जाँचें पास। अब 3 मैन्युअल जाँचें ख़ुद परखें।`"),
@@ -254,6 +253,24 @@ CHECKS_HI = {
  'q6': ('सक्रिय कम्युनिटी', 'असली लोग जो प्रोजेक्ट पर चर्चा करते हैं और उसे इस्तेमाल करते हैं। इसका वज़न कम है क्योंकि फ़ॉलोअर नकली बनाना आसान है। डेटा न हो तो ऑफ़िशियल चैनल ख़ुद देखें।', 'क्या जुड़ाव असली चर्चा है, या बॉट और शोर?'),
  'q7': ('30 दिन में कीमत का बदलाव 40% से कम', 'हाल में किसी भी दिशा में बहुत तेज़ उछाल या गिरावट का मतलब अक्सर शोर या घबराहट होता है, बुनियादी बातें नहीं।', 'हाल की कीमत की चाल की वजह क्या थी, और क्या इससे कुछ बुनियादी बदला है?'),
 }
+
+SX_HI = {
+    'runScan': 'स्कैन चलाएँ', 'scanAgain': 'फिर से स्कैन करें', 'loading': 'लाइव डेटा आ रहा है…', 'scanning': 'स्कैन हो रहा है…',
+    'pickCoin': 'स्कैन के लिए कॉइन चुनें', 'manualProject': 'मैन्युअल प्रोजेक्ट · लाइव डेटा नहीं', 'example': 'लाइव',
+    'liveData': 'लाइव डेटा', 'yourJudgment': 'आपकी समझ', 'checkIt': 'ख़ुद जाँचें, फिर गोले पर टिक करें',
+    'confirmed': 'आपने पक्का किया', 'researchWhy': 'वजह की रिसर्च करें', 'checking': 'जाँच हो रही है…', 'reading': 'लाइव डेटा पढ़ा जा रहा है…',
+    'tagAuto': 'ऑटो', 'tagManual': 'मैन्युअल', 'tagNeed': 'आपकी ज़रूरत', 'tagWatch': 'ध्यान दें',
+    'ready': 'स्कैन के लिए तैयार', 'readySub': '12 जाँचें · CoinGecko से लाइव डेटा', 'noData': 'डेटा नहीं',
+}
+
+def translate_sx(s):
+    # Swap the Scanner's English wording block (const SX = {...}) for Hindi; every key must be covered.
+    m = re.search(r"const SX = \{\n(.*?)\n            \};", s, re.S)
+    assert m, 'SX block missing'
+    keys = re.findall(r"(\w+): '", m.group(1))
+    assert set(keys) == set(SX_HI), (set(keys) ^ set(SX_HI))
+    body = ',\n'.join(f'                {k}: {json.dumps(v, ensure_ascii=False)}' for k, v in SX_HI.items())
+    return s[:m.start()] + 'const SX = {\n' + body + ',\n            };' + s[m.end():]
 
 def translate_checks(s):
     a = s.index('const CHECKS = ['); b = s.index('const MAX_POINTS')
@@ -301,6 +318,7 @@ def build(en):
     s = s[:a] + glossary_block() + s[b:]
     s = bh.apply_js(s, JS)
     s = translate_checks(s)
+    s = translate_sx(s)
     s = R(s, '<html lang="en">', '<html lang="hi">')
     s = R(s, '<title>My Course — PlutoScan</title>', '<title>मेरा कोर्स — PlutoScan</title>')
     s = R(s, '    <link rel="preconnect" href="https://fonts.googleapis.com" />', bh.FONT + '    <link rel="preconnect" href="https://fonts.googleapis.com" />')
@@ -323,6 +341,16 @@ def english_switch(path):
     s = R(s, '</body>', bh.LANG_JS + '\n</body>')
     open(path, 'w').write(s)
 
+def unswitch(s):
+    # Undo english_switch() so the build can start from the committed English page.
+    s = R(s, SW_COURSE + '</style>', '</style>')
+    s = R(s, '<div class="top-actions">' + bh.switch('en', 'plutoscan-modules.html', 'hi/plutoscan-modules.html'), '<div class="top-actions">')
+    back = ("    <script>(function(){try{if(localStorage.getItem('ps-lang')==='hi')"
+            "location.replace('hi/plutoscan-modules.html'+location.search+location.hash);}catch(e){}})();</script>\n")
+    s = R(s, back, '')
+    s = R(s, bh.LANG_JS + '\n</body>', '</body>')
+    return s
+
 def js_leftovers(s):
     out = []
     for blk in re.findall(r'<script>(.*?)</script>', s, re.S):
@@ -335,7 +363,9 @@ def js_leftovers(s):
 
 if __name__ == '__main__':
     en = open('plutoscan-modules.html').read()
-    if 'class="lsw"' in en: raise SystemExit('run on the CLEAN English page (git checkout plutoscan-modules.html)')
+    if 'class="lsw"' in en:
+        en = unswitch(en)
+        open('plutoscan-modules.html', 'w').write(en)
     hi = build(en)
     open('hi/plutoscan-modules.html', 'w').write(hi)
     left = [x for x in bh.leftovers(hi[hi.index('<body'):]) if not re.search('[ऀ-ॿ]', x) and x not in ('PlutoScan', 'EN')]
