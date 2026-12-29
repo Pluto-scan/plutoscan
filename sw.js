@@ -1,7 +1,7 @@
 // PlutoScan service worker. Registered only for paid members (from the course page).
 // It never caches course content: pages always come from the network, and the
 // offline page is shown only when there is no connection.
-const CACHE = 'plutoscan-offline-v1';
+const CACHE = 'plutoscan-offline-v2';
 const OFFLINE = '/offline.html';
 
 self.addEventListener('install', (event) => {
