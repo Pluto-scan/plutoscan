@@ -360,6 +360,39 @@
         .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         @media (max-width: 800px) { .proof-grid { grid-template-columns: 1fr; } }
         .updated { display: inline-block; margin-left: 10px; font-size: .75rem; font-weight: 600; color: var(--ok); background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 99px; padding: 2px 10px; vertical-align: middle; letter-spacing: 0; text-transform: none; }
+    
+/* Navy top band and closing band */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#1e3a8a 0%,rgba(30,58,138,0) 60%),#0b1736;}
+.hero h1{color:#fff}.hero .hero-sub{color:#cbd5e1}.hero .eyebrow{color:#93c5fd}
+.hero .assure{color:#cbd5e1}.hero .assure svg{color:#4ade80}.hero .assure a{color:#e2e8f0;text-decoration-color:rgba(255,255,255,.35)}
+.hero .byline{border-top-color:rgba(255,255,255,.14);color:#cbd5e1}.hero .byline b{color:#fff}.hero .byline a{color:#93c5fd}.hero .byline img{border-color:rgba(255,255,255,.3)}
+.hero .btn-primary{background:#2563eb}.hero .btn-primary:hover{background:#1d4ed8}
+.hero .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.hero .btn-secondary:hover{border-color:#fff}
+.hero .video-card{border-color:rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.hero .video-cap{color:#cbd5e1}.hero .video-cap b{color:#fff}
+.nav{background:#0b1736 !important;border-bottom-color:rgba(255,255,255,.08) !important}.nav .brand{color:#fff}.nav .link-btn{color:#cbd5e1}.nav .link-btn:hover{color:#fff}
+.nav .btn-secondary{background:#fff;color:#0f172a;border-color:#fff}
+.final{background:#0b1736 !important;border:0 !important}.final h2{color:#fff}.final p{color:#cbd5e1}.final .assure{color:#cbd5e1}.final .assure svg{color:#4ade80}.final .assure a{color:#e2e8f0}
+.final .btn-primary{background:#2563eb}
+
+/* Soft color: icon per course part, warmer founder */
+.facts{background:#fff}
+.fact b{color:#1d4ed8}
+.curr .num{width:48px;height:48px;border-radius:12px}
+.curr .num svg{width:24px;height:24px}
+.curr li:nth-child(1) .num{background:#eff6ff;color:#1d4ed8}
+.curr li:nth-child(2) .num{background:#f0fdfa;color:#0f766e}
+.curr li:nth-child(3) .num{background:#fff1f2;color:#be123c}
+.curr li:nth-child(4) .num{background:#f5f3ff;color:#6d28d9}
+.curr li:nth-child(5) .num{background:#fffbeb;color:#b45309}
+.curr li{grid-template-columns:64px 1fr auto}
+.inc-grid .inc:nth-child(2) .ic{background:#f0fdfa;color:#0f766e}.inc-grid .inc:nth-child(3) .ic{background:#f5f3ff;color:#6d28d9}
+.inc-grid .inc:nth-child(4) .ic{background:#fffbeb;color:#b45309}.inc-grid .inc:nth-child(6) .ic{background:#fff1f2;color:#be123c}
+#about{background:#fffbf5;border-top:1px solid #f5e6d3;border-bottom:1px solid #f5e6d3}
+.founder{grid-template-columns:180px 1fr;gap:40px;align-items:center}
+.founder img{width:180px;height:180px;border:6px solid #fff;box-shadow:0 10px 30px rgba(15,23,42,.12)}
+.founder blockquote{font-size:1.22rem}
+@media (max-width:640px){.founder{grid-template-columns:1fr}.founder img{width:120px;height:120px}.curr li{grid-template-columns:48px 1fr}}
     </style>
     <script>
         // Conversion events, sent to PlutoScan's own visit log (no Google Analytics, no cookies).
@@ -388,7 +421,7 @@
 
     <header class="nav" id="nav">
         <div class="container nav-inner">
-            <a href="#top" class="brand" aria-label="PlutoScan home"><img src="icons/logo-dark.svg" alt="" width="32" height="32" />PlutoScan</a>
+            <a href="#top" class="brand" aria-label="PlutoScan home"><img src="icons/logo.svg" alt="" width="32" height="32" />PlutoScan</a>
             <div class="nav-actions">
                 <span class="nav-user hidden" id="navUser"></span>
                 <button type="button" class="link-btn" id="navLogin">Log In</button>
@@ -463,11 +496,11 @@
                     <p>Five parts, in the right order. Each lesson unlocks after the one before it, so nothing important gets skipped.</p>
                 </div>
                 <ol class="curr">
-                    <li><span class="num">1</span><div><h3>How Crypto Actually Works <small>The Launchpad</small></h3><p>Blockchains, coins and tokens explained without jargon.</p></div><span class="cnt">3 lessons</span></li>
-                    <li><span class="num">2</span><div><h3>Wallets and Self-Custody <small>Navigating the Nebula</small></h3><p>Set up a wallet and keep your crypto safe.</p></div><span class="cnt">5 lessons</span></li>
-                    <li><span class="num">3</span><div><h3>Scams, Emotions and Fees <small>Gravity Wells</small></h3><p>Spot common scams and hidden costs before they cost you.</p></div><span class="cnt">3 lessons</span></li>
-                    <li><span class="num">4</span><div><h3>Reading Market Data <small>The Atlas</small></h3><p>Understand price charts, market cap, supply and volume.</p></div><span class="cnt">4 lessons</span></li>
-                    <li><span class="num">5</span><div><h3>Your Research System <small>Mission Control</small></h3><p>Put it all together and research any coin on your own.</p></div><span class="cnt">3 lessons</span></li>
+                    <li><span class="num" aria-label="Part 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4.5-2 4.5s3-.5 4.5-2"/><path d="M9 15l-3-3a12 12 0 0 1 12-9 12 12 0 0 1-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></span><div><h3>How Crypto Actually Works <small>The Launchpad</small></h3><p>Blockchains, coins and tokens explained without jargon.</p></div><span class="cnt">3 lessons</span></li>
+                    <li><span class="num" aria-label="Part 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></span><div><h3>Wallets and Self-Custody <small>Navigating the Nebula</small></h3><p>Set up a wallet and keep your crypto safe.</p></div><span class="cnt">5 lessons</span></li>
+                    <li><span class="num" aria-label="Part 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>Scams, Emotions and Fees <small>Gravity Wells</small></h3><p>Spot common scams and hidden costs before they cost you.</p></div><span class="cnt">3 lessons</span></li>
+                    <li><span class="num" aria-label="Part 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><h3>Reading Market Data <small>The Atlas</small></h3><p>Understand price charts, market cap, supply and volume.</p></div><span class="cnt">4 lessons</span></li>
+                    <li><span class="num" aria-label="Part 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><div><h3>Your Research System <small>Mission Control</small></h3><p>Put it all together and research any coin on your own.</p></div><span class="cnt">3 lessons</span></li>
                 </ol>
                 <div class="meta-row">
                     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg>Video, written guide and quick check in every lesson</span>
