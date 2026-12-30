@@ -362,9 +362,8 @@
         .updated { display: inline-block; margin-left: 10px; font-size: .75rem; font-weight: 600; color: var(--ok); background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 99px; padding: 2px 10px; vertical-align: middle; letter-spacing: 0; text-transform: none; }
     </style>
     <script>
-        // Conversion events. Goes to GA4 if its snippet is added later (needs Justin's ID + privacy policy row), and to PlutoScan's own log.
+        // Conversion events, sent to PlutoScan's own visit log (no Google Analytics, no cookies).
         window.psTrack = function (name, where) {
-            try { if (window.gtag) window.gtag('event', name, { location: where || '' }); } catch (e) {}
             try { if (window.plutoscanAuth) window.plutoscanAuth.report('visit', { referrer: 'event:' + name + (where ? ':' + where : '') }); } catch (e) {}
         };
         document.addEventListener('click', function (e) {
@@ -623,14 +622,14 @@
                     <div class="price-r">
                         <span class="lbl">One-time payment</span>
                         <div class="amount">$6.99<small>USD</small></div>
-                        <p class="once">No subscription. Nothing else to buy. Priced so anyone can start.</p>
+                        <p class="once">No subscription. Nothing else to buy. Priced so anyone can learn crypto the right way.</p>
                         <button type="button" class="btn btn-primary btn-lg btn-block js-buy"><span class="js-cta-label">Get Full Access</span></button>
                         <ul class="assure">
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="refunds.html">14-day refund policy</a></li>
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Secure checkout by Stripe</li>
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works on phone and computer</li>
                         </ul>
-                        <p class="cta-note">Education only, not financial advice. Prices in US dollars; your bank may convert.</p>
+                        <p class="cta-note">Tax included. Education only, not financial advice. Prices in US dollars; your bank may convert.</p>
                     </div>
                 </div>
             </div>
@@ -646,7 +645,7 @@
                     <details><summary>When can I use the Research Scanner?</summary><div class="a" id="faqScanner">Right away. The Scanner is open from day one, and every check names the lesson that explains it. It is a research aid, never a buy or sell signal.</div></details>
                     <details><summary>Is this financial advice? Will you tell me what to buy?</summary><div class="a">No. PlutoScan is education and a research aid. We never recommend coins or give buy or sell signals.</div></details>
                     <details><summary>Do I need to buy crypto to use it?</summary><div class="a">No. You can finish every lesson and scan any coin without owning crypto.</div></details>
-                    <details><summary>What if it's not for me?</summary><div class="a">Ask within 14 days of purchase, with 4 or fewer of the 18 lessons completed, and you get a full refund. See the <a href="refunds.html">Refund Policy</a> for details.</div></details>
+                    <details><summary>What if it's not for me?</summary><div class="a">Ask within 14 days of purchase, with 4 or fewer of the 18 lessons completed, and you get a full refund. Justin sends approved refunds right away; banks usually take 5–10 business days to show it. See the <a href="refunds.html">Refund Policy</a> for details.</div></details>
                     <details><summary>Is checkout secure?</summary><div class="a">Yes. Payments are handled by Stripe's secure checkout. PlutoScan never sees or stores your card details.</div></details>
                     <details><summary>What if I get stuck?</summary><div class="a">Email <a href="mailto:support@plutoscan.com">support@plutoscan.com</a> and Justin will help you.</div></details>
                 </div>

@@ -225,7 +225,7 @@
                             <li><span><i class="fas fa-book"></i>120+ Term Glossary</span><span class="incl">Included</span></li>
                             <li><span><i class="fas fa-infinity"></i>All Future Updates</span><span class="incl">Included</span></li>
                         </ul>
-                        <div class="total"><span>Total today</span><div><strong>$6.99 USD</strong><small>Charged once. Taxes, if any, are shown by Stripe.</small></div></div>
+                        <div class="total"><span>Total today</span><div><strong>$6.99 USD</strong><small>Tax included. Charged once.</small></div></div>
                     </div>
 
                     <div class="offer-right">
@@ -635,7 +635,6 @@
         var t = e.target.closest('a, button'); if (!t || !window.plutoscanAuth) return;
         var ev = t.id === 'continueBtn' ? 'checkout_initiated' : t.id === 'haveAccountBtn' ? 'login_first_click' : (t.getAttribute('href') || '').indexOf('refunds.html') === 0 ? 'refund_policy_click' : (t.getAttribute('href') || '').indexOf('mailto:') === 0 ? 'support_click' : null;
         if (!ev) return;
-        try { if (window.gtag) window.gtag('event', ev); } catch (x) {}
         if (ev !== 'checkout_initiated') window.plutoscanAuth.report('visit', { referrer: 'event:' + ev + ':checkout' }); // checkout start is already logged by startCheckout
     }, true);
 </script>
