@@ -60,7 +60,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+    <link rel="preload" as="image" href="videos/free-preview-lesson-10.jpg" />
     <style>
         /* PlutoScan 2026-12-30 redesign: light, one accent color, one typeface.
            Ink #0f172a, muted #475569 (7.6:1 on white), accent blue #1d4ed8 (6.7:1 with white text). */
@@ -320,12 +322,45 @@
         .pvd video { display: block; width: 100%; background: #000; aspect-ratio: 16 / 9; }
         .pvd-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; font-size: .88rem; color: var(--muted); }
         .pvd-foot .btn { padding: 11px 16px; font-size: .92rem; }
+
+        /* 2026-12-30 round 2: instructor byline, cited facts, sample question */
+        .byline { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); max-width: 560px; }
+        .byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex: none; }
+        .byline b { color: var(--ink); font-weight: 600; }
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .why-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+        .why-card .big { font-size: 2.4rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; }
+        .why-card p { margin-top: 10px; color: var(--ink-2); }
+        .why-card cite { display: block; margin-top: 14px; font-style: normal; font-size: .85rem; color: var(--faint); }
+        .why-card cite a { color: var(--faint); text-decoration: underline; text-underline-offset: 3px; }
+        .why-close { margin-top: 26px; font-size: 1.08rem; color: var(--ink); font-weight: 500; }
+        @media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } }
+        .meta-row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: .9rem; color: var(--muted); }
+        .meta-row span { display: inline-flex; align-items: flex-start; gap: 7px; }
+        .meta-row svg { width: 16px; height: 16px; color: var(--accent); flex: none; margin-top: 4px; }
+        .quiz { max-width: 760px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 30px; }
+        .quiz .qtag { font-size: .82rem; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+        .quiz h3 { font-size: 1.2rem; margin-top: 8px; }
+        .qopts { display: grid; gap: 10px; margin-top: 20px; }
+        .qopt { text-align: left; width: 100%; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; font: 500 .98rem/1.45 var(--font); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+        .qopt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+        .qopt:disabled { cursor: default; opacity: 1; }
+        .qopt.right { border-color: #86efac; background: #f0fdf4; }
+        .qopt.wrong { border-color: #fecaca; background: #fef2f2; }
+        .qopt small { display: block; margin-top: 6px; font-weight: 400; font-size: .9rem; color: var(--ink-2); }
+        .qopt small[hidden], .qres[hidden] { display: none; }
+        .qres { margin-top: 18px; padding: 16px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
+        .qres b { color: var(--ink); }
+        .qres .qcta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .qres .btn { padding: 12px 18px; font-size: .95rem; }
+        @media (max-width: 480px) { .quiz { padding: 22px 18px; } .qres .btn { width: 100%; } }
+        .updated { display: inline-block; margin-left: 10px; font-size: .75rem; font-weight: 600; color: var(--ok); background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 99px; padding: 2px 10px; vertical-align: middle; letter-spacing: 0; text-transform: none; }
     </style>
     <!-- Firebase (Auth + Realtime Database) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="plutoscan-auth.js?v=8"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
+    <script src="plutoscan-auth.js?v=8" defer></script>
 </head>
 <body>
     <div id="pageLoader" role="status" aria-live="polite">
@@ -364,6 +399,7 @@
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="refunds.html">14-day refund policy</a></li>
                         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Secure checkout by Stripe</li>
                     </ul>
+                    <div class="byline"><img src="icons/founder.jpg" alt="" width="44" height="44" /><span>Created by <b>Justin</b>, founder of PlutoScan. Questions? <a href="mailto:support@plutoscan.com">support@plutoscan.com</a></span></div>
                 </div>
                 <div>
                     <button type="button" class="video-card" id="previewCard" aria-label="Play the free lesson: Common Scams to Avoid">
@@ -385,11 +421,26 @@
             </div>
         </section>
 
+        <!-- WHY LEARN FIRST: cited facts only -->
+        <section id="why">
+            <div class="container">
+                <div class="sec-head">
+                    <span class="eyebrow">Why Learn First</span>
+                    <h2>Feeling Unsure About Crypto Is Normal.</h2>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card"><div class="big">63%</div><p>of U.S. adults have little or no confidence that today's ways to invest in, trade or use crypto are safe and reliable.</p><cite>Source: <a href="https://www.pewresearch.org/short-reads/2024/10/24/majority-of-americans-arent-confident-in-the-safety-and-reliability-of-cryptocurrency/" target="_blank" rel="noopener">Pew Research Center, survey of 10,133 adults, Feb 2024</a></cite></div>
+                    <div class="why-card"><div class="big">$12.5B</div><p>lost to fraud in the U.S. in 2024. Losses where people paid by bank transfer or crypto were bigger than all other payment methods combined.</p><cite>Source: <a href="https://www.ftc.gov/news-events/news/press-releases/2025/03/new-ftc-data-show-big-jump-reported-losses-fraud-125-billion-2024" target="_blank" rel="noopener">Federal Trade Commission, March 2025</a></cite></div>
+                </div>
+                <p class="why-close">The fix isn't avoiding crypto. It's understanding it first. That's what this course is for.</p>
+            </div>
+        </section>
+
         <!-- CURRICULUM -->
         <section id="lessons">
             <div class="container">
                 <div class="sec-head">
-                    <span class="eyebrow">What You'll Learn</span>
+                    <span class="eyebrow">What You'll Learn <span class="updated">Updated December 2026</span></span>
                     <h2>A Clear Path from Zero to Confident.</h2>
                     <p>Five parts, in the right order. Each lesson unlocks after the one before it, so nothing important gets skipped.</p>
                 </div>
@@ -400,12 +451,40 @@
                     <li><span class="num">4</span><div><h3>Reading Market Data <small>The Atlas</small></h3><p>Understand price charts, market cap, supply and volume.</p></div><span class="cnt">4 lessons</span></li>
                     <li><span class="num">5</span><div><h3>Your Research System <small>Mission Control</small></h3><p>Put it all together and research any coin on your own.</p></div><span class="cnt">3 lessons</span></li>
                 </ol>
-                <p class="curr-note">Every lesson has a short video, a written guide and a quick check with an explanation for every answer.</p>
+                <div class="meta-row">
+                    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg>Video, written guide and quick check in every lesson</span>
+                    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Some lessons link to official sources, like the FBI's Internet Crime Complaint Center</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRY A QUESTION: real quiz from the free Lesson 10 -->
+        <section class="alt" id="try">
+            <div class="container">
+                <div class="sec-head">
+                    <span class="eyebrow">Try It Now</span>
+                    <h2>Answer a Real Question from Lesson 10.</h2>
+                    <p>Every lesson ends with quick checks like this one. Pick an answer to see the explanation.</p>
+                </div>
+                <div class="quiz" id="sampleQuiz">
+                    <span class="qtag">Lesson 10 · Common Scams to Avoid</span>
+                    <h3>Which of these is most likely a phishing site pretending to be metamask.io?</h3>
+                    <div class="qopts">
+                        <button type="button" class="qopt" data-i="0">metamask.io, opened from the bookmark you saved<small hidden>A bookmark you saved after checking the real site is the safe way in.</small></button>
+                        <button type="button" class="qopt" data-i="1">The help link inside the official MetaMask app<small hidden>Links inside the official app point to the real site.</small></button>
+                        <button type="button" class="qopt" data-i="2">metamask.io, typed yourself into the address bar<small hidden>Typing the exact address yourself is how you avoid look-alikes.</small></button>
+                        <button type="button" class="qopt" data-i="3" data-ok="1">metamask-io.co, from a sponsored search result<small hidden>Correct.</small></button>
+                    </div>
+                    <div class="qres" id="quizResult" hidden aria-live="polite">
+                        <b id="quizVerdict"></b> Look-alike domains add dashes, swap endings or change letters, and paid ads can sit above the real site. Use bookmarks for important sites.
+                        <div class="qcta"><button type="button" class="btn btn-primary js-buy"><span class="js-cta-label">Get All 18 Lessons · $6.99</span></button><button type="button" class="btn btn-secondary" id="quizWatch">Watch Lesson 10 Free</button></div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- INCLUDED -->
-        <section class="alt" id="included">
+        <section id="included">
             <div class="container">
                 <div class="sec-head">
                     <span class="eyebrow">What's Included</span>
@@ -516,7 +595,7 @@
                     <div class="price-r">
                         <span class="lbl">One-time payment</span>
                         <div class="amount">$6.99<small>USD</small></div>
-                        <p class="once">No subscription. Nothing else to buy.</p>
+                        <p class="once">No subscription. Nothing else to buy. Priced so anyone can start.</p>
                         <button type="button" class="btn btn-primary btn-lg btn-block js-buy"><span class="js-cta-label">Get Full Access</span></button>
                         <ul class="assure">
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="refunds.html">14-day refund policy</a></li>
@@ -913,6 +992,27 @@
     })();
     </script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+(function () {
+    var box = document.getElementById('sampleQuiz'); if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), res = document.getElementById('quizResult'), verdict = document.getElementById('quizVerdict');
+    opts.forEach(function (b) {
+        b.addEventListener('click', function () {
+            var ok = b.hasAttribute('data-ok');
+            opts.forEach(function (o) {
+                o.disabled = true;
+                if (o.hasAttribute('data-ok')) o.classList.add('right');
+            });
+            if (!ok) { b.classList.add('wrong'); var why = b.querySelector('small'); if (why) why.hidden = false; }
+            verdict.textContent = ok ? 'Correct!' : 'Not quite. The answer is metamask-io.co.';
+            res.hidden = false;
+            if (window.plutoscanAuth) window.plutoscanAuth.report('visit', { referrer: 'sample-quiz-' + (ok ? 'right' : 'wrong') });
+        });
+    });
+    var w = document.getElementById('quizWatch'), pb = document.getElementById('previewBtn');
+    if (w && pb) w.addEventListener('click', function () { pb.click(); });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a38aa0cdfb54f1db217774099394284"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
