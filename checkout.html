@@ -170,6 +170,14 @@
         .loader-ring { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
         .loader-text { color: var(--ink-2); font-weight: 500; }
         @keyframes spin { to { transform: rotate(360deg); } }
+    
+        /* Navy header to match the main page */
+        .nav { background: #0b1736; border-bottom-color: rgba(255,255,255,.08); }
+        .nav .brand { color: #fff; }
+        .nav .nav-back { color: #cbd5e1; }
+        .nav .nav-back:hover { color: #fff; }
+        .nav .secure-badge { color: #cbd5e1; }
+        .nav .secure-badge i { color: #4ade80; }
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
@@ -186,7 +194,7 @@
 
     <header class="nav">
         <div class="container nav-inner">
-            <a href="index.html" class="brand" aria-label="PlutoScan home"><img src="icons/logo-dark.svg" alt="" width="30" height="30" />PlutoScan</a>
+            <a href="index.html" class="brand" aria-label="PlutoScan home"><img src="icons/logo.svg" alt="" width="30" height="30" />PlutoScan</a>
             <span class="secure-badge"><i class="fas fa-lock"></i> Secure checkout</span>
             <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>&nbsp; Back</span></a>
         </div>
