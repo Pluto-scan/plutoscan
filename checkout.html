@@ -173,10 +173,10 @@
     </style>
 
     <!-- Firebase (Auth + Realtime Database) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script src="plutoscan-auth.js?v=8"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
+    <script src="plutoscan-auth.js?v=8" defer></script>
 </head>
 <body>
     <div id="pageLoader" role="status" aria-live="polite">
@@ -278,7 +278,7 @@
 
                             <div class="refund-note"><i class="fas fa-shield-halved"></i><span><b>14-day refund policy.</b> Ask within 14 days, with 4 or fewer lessons completed, for a full refund. <a href="refunds.html">See details</a></span></div>
                             <div class="paylogos" aria-label="Accepted payment methods: Visa, Mastercard, American Express, Apple Pay, Google Pay"><i class="fa-brands fa-cc-visa" title="Visa"></i><i class="fa-brands fa-cc-mastercard" title="Mastercard"></i><i class="fa-brands fa-cc-amex" title="American Express"></i><i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i><i class="fa-brands fa-google-pay" title="Google Pay"></i></div>
-                            <p class="fine"><i class="fas fa-lock"></i>&nbsp; Payments processed securely by Stripe. We never see your card details. By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+                            <p class="fine"><i class="fas fa-lock"></i>&nbsp; Payments processed securely by Stripe. We never see your card details. Prices in US dollars; your bank may convert. PlutoScan is education, not financial advice. By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -630,6 +630,15 @@
         })();
     </script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+    document.addEventListener('click', function (e) {
+        var t = e.target.closest('a, button'); if (!t || !window.plutoscanAuth) return;
+        var ev = t.id === 'continueBtn' ? 'checkout_initiated' : t.id === 'haveAccountBtn' ? 'login_first_click' : (t.getAttribute('href') || '').indexOf('refunds.html') === 0 ? 'refund_policy_click' : (t.getAttribute('href') || '').indexOf('mailto:') === 0 ? 'support_click' : null;
+        if (!ev) return;
+        try { if (window.gtag) window.gtag('event', ev); } catch (x) {}
+        if (ev !== 'checkout_initiated') window.plutoscanAuth.report('visit', { referrer: 'event:' + ev + ':checkout' }); // checkout start is already logged by startCheckout
+    }, true);
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a38aa0cdfb54f1db217774099394284"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
